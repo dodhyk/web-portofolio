@@ -1,590 +1,146 @@
 <!DOCTYPE html>
-<html lang="id">
-
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="proj_doc_title">Proyek &amp; Portofolio - Dodhy Kurnia Rahmantyo</title>
-    <meta name="description" content="Koleksi proyek enterprise, proyek riset data science & machine learning pribadi, serta dashboard analitik oleh Dodhy Kurnia Rahmantyo.">
+    <title>Projects — Dodhy Kurnia Rahmantyo</title>
+    <meta name="description" content="Technical project catalog of enterprise data engineering, backend systems, independent builds, and analytics research by Dodhy Kurnia Rahmantyo.">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Projects — Dodhy Kurnia Rahmantyo">
+    <meta property="og:description" content="Technical catalog of enterprise data pipelines, backend systems, independent engineering projects, and sports/esports analytics research.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dodhyk.github.io/web-portofolio/projects.html">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Boxicons for Icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="assets/css/style.css?v=4.0">
+    <script src="assets/js/theme.js?v=4.0"></script>
 </head>
-
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="index.html" class="logo">
-                <i class='bx bx-left-arrow-alt'></i> <span data-i18n="nav_back">Kembali ke CV</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html" data-i18n="nav_cv">CV ATS</a></li>
-                <li><a href="projects.html" class="active" data-i18n="nav_projects">Proyek</a></li>
-                <li><a href="articles.html" data-i18n="nav_articles">Artikel</a></li>
-            </ul>
-            <div class="lang-switch" role="group" aria-label="Pilihan Bahasa">
-                <button type="button" class="lang-btn active" data-lang="id" id="btn-lang-id" title="Bahasa Indonesia">ID</button>
-                <button type="button" class="lang-btn" data-lang="en" id="btn-lang-en" title="English">EN</button>
+    <!-- Header: Upper-left strictly empty; right-aligned navigation & theme switcher -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button
+                type="button"
+                class="mobile-menu-btn"
+                id="mobile-menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav-wrapper"
+            >
+                Menu
+            </button>
+
+            <div class="nav-wrapper" id="primary-nav-wrapper">
+                <nav aria-label="Primary Navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html" aria-current="page">Projects</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="theme-switcher" role="group" aria-label="Theme mode">
+                    <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" title="Light theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" title="Dark theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span>Dark</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" title="Follow system preference">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                        <span>System</span>
+                    </button>
+                </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main class="section projects-page-container">
-        <!-- Page Header -->
-        <header class="section-title">
-            <h2 data-i18n="proj_page_heading">Koleksi Proyek &amp; Portofolio</h2>
-            <p class="portfolio-desc" data-i18n="proj_page_subheading">
-                Eksplorasi mendalam proyek enterprise aktif, riset data science &amp; machine learning independen, proyek kompetisi, dan visualisasi data.
-            </p>
-        </header>
+    <main id="main-content">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <p class="section-kicker" style="margin-bottom: 12px; display: block;">Technical Catalog</p>
+                <h1 class="page-hero-title">Projects &amp; Engineering Research</h1>
+                <p class="page-hero-desc">
+                    A structured index of enterprise data pipelines, backend systems, independent engineering builds, and quantitative analytics research.
+                </p>
+            </div>
+        </section>
 
-        <!-- Interactive Tech Stack & Domain Analytics -->
-        <section class="skills-analytics-section" aria-label="Ringkasan Teknologi dan Domain Proyek">
-            <div class="analytics-grid">
-                <!-- Horizontal Bar Chart Card -->
-                <div class="card-glass analytics-card">
-                    <div class="analytics-card-header">
+        <!-- Currently Building (Pixel-Art Cat Progress Tracker) -->
+        <section class="editorial-section" style="padding-top: 48px;" aria-labelledby="projects-building-heading">
+            <div class="container">
+                <div class="building-grid">
+                    <div class="building-professional">
                         <div>
-                            <h3 data-i18n="analytics_tech_title">Teknologi yang Digunakan</h3>
-                            <p class="analytics-subtitle" data-i18n="analytics_tech_sub">Jumlah proyek per teknologi • Klik bar untuk memfilter</p>
+                            <span class="subblock-label">Professional Focus</span>
+                            <h2 id="projects-building-heading" class="featured-title" style="font-size: 1.25rem; margin-bottom: 10px;">Currently working on enterprise data systems.</h2>
+                            <p class="project-desc">
+                                Working on data integration, ETL development, database engineering, and backend systems in a professional environment.
+                            </p>
                         </div>
-                        <i class='bx bx-bar-chart-alt-2 analytics-header-icon'></i>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Data Integration</li>
+                            <li class="tech-tag">ETL Development</li>
+                            <li class="tech-tag">Database Engineering</li>
+                        </ul>
                     </div>
-                    <div id="tech-bar-chart" class="bar-chart-list" role="list"></div>
-                </div>
 
-                <!-- Donut Chart Card -->
-                <div class="card-glass analytics-card">
-                    <div class="analytics-card-header">
-                        <div>
-                            <h3 data-i18n="analytics_domain_title">Distribusi Domain Proyek</h3>
-                            <p class="analytics-subtitle" data-i18n="analytics_domain_sub">Proporsi dari 15 proyek • Klik kategori untuk memfilter</p>
-                        </div>
-                        <i class='bx bx-pie-chart-alt-2 analytics-header-icon'></i>
-                    </div>
-                    <div class="donut-layout">
-                        <div class="donut-wrapper" id="domain-donut-chart"></div>
-                        <div class="donut-legend" id="domain-donut-legend" role="list"></div>
+                    <div class="building-tracker-wrap" data-currently-building data-limit="2">
+                        <!-- Populated by assets/js/cat-tracker.js -->
                     </div>
                 </div>
-            </div>
-
-            <!-- Active Filter Bar -->
-            <div id="project-filter-bar" class="filter-status-bar" hidden>
-                <span class="filter-status-text">
-                    <i class='bx bx-filter-alt'></i>
-                    <span data-i18n="analytics_filter_prefix">Menampilkan proyek untuk:</span>
-                    <strong id="active-filter-label"></strong>
-                    <span id="active-filter-count" class="filter-count-pill"></span>
-                </span>
-                <button type="button" id="reset-project-filter" class="filter-reset-btn">
-                    <i class='bx bx-x'></i> <span data-i18n="analytics_filter_reset">Tampilkan Semua</span>
-                </button>
             </div>
         </section>
 
-        <!-- Category 1: Enterprise & Office Projects (Solecode) -->
-        <section class="project-category-block">
-            <div class="category-header">
-                <div class="category-icon"><i class='bx bx-buildings'></i></div>
-                <div>
-                    <h3 data-i18n="cat_enterprise_title">Proyek Kantor &amp; Enterprise (Solecode)</h3>
-                    <p class="category-subtitle" data-i18n="cat_enterprise_desc">Pengembangan solusi backend berskala besar, sistem pemantauan IoT, dan arsitektur data enterprise.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-grid">
-                <!-- ISS EV Charging -->
-                <article class="project-showcase-card" data-project-item data-domain="backend" data-tech="NestJS / Node.js|Docker / OpenShift">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-ongoing" data-i18n="badge_ongoing">Sedang Berjalan</span>
-                            <span class="role-pill" data-i18n="role_fullstack">Full Stack Developer</span>
-                        </div>
-                        <h4 class="card-title">ISS EV Charging Management System</h4>
-                        <div class="card-company">Solecode • Client: ISS</div>
-                        <p class="card-desc" data-i18n="proj_ev_desc">
-                            Membangun sistem aplikasi backend dan antarmuka terintegrasi untuk manajemen ekosistem stasiun pengisian daya kendaraan listrik (Electric Vehicle Charging), otorisasi sesi pengisian, dan monitoring konsumsi daya secara real-time.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">NestJS</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">Docker</span>
-                            <span class="tech-tag">Red Hat OpenShift</span>
-                            <span class="tech-tag">CI/CD</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ISS Fuel Alat Berat -->
-                <article class="project-showcase-card" data-project-item data-domain="backend" data-tech="NestJS / Node.js|PostgreSQL|Docker / OpenShift">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-ongoing" data-i18n="badge_ongoing">Sedang Berjalan</span>
-                            <span class="role-pill" data-i18n="role_fullstack">Full Stack Developer</span>
-                        </div>
-                        <h4 class="card-title">ISS Fuel Alat Berat Monitoring System</h4>
-                        <div class="card-company">Solecode • Client: ISS</div>
-                        <p class="card-desc" data-i18n="proj_fuel_desc">
-                            Mengembangkan aplikasi pemantauan dan pengelolaan distribusi bahan bakar armada kendaraan berat industri guna mencegah anomali konsumsi BBM, audit penggunaan harian, dan kalkulasi efisiensi operasional.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">NestJS</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Docker</span>
-                            <span class="tech-tag">Fleet Telemetry</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Medco Data Management -->
-                <article class="project-showcase-card" data-project-item data-domain="data_eng" data-tech="ETL (Talend / DataStage)|Data Quality &amp; Modeling">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill" data-i18n="role_data_eng">Data Engineer</span>
-                        </div>
-                        <h4 class="card-title">Medco Data Management</h4>
-                        <div class="card-company">Solecode • Client: Medco</div>
-                        <p class="card-desc" data-i18n="proj_medco_desc">
-                            Mengimplementasikan tata kelola data (data governance), integrasi multi-sumber data, dan otomatisasi alur pipeline data enterprise menggunakan ekosistem IBM Cloud Pak for Data untuk menghasilkan sumber data terpadu yang siap analitik.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">IBM Cloud Pak for Data</span>
-                            <span class="tech-tag">IBM DataStage</span>
-                            <span class="tech-tag">Data Lineage</span>
-                            <span class="tech-tag">Stored Procedure Migration</span>
-                            <span class="tech-tag">Enterprise ETL</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Data Warehouse & BI System -->
-                <article class="project-showcase-card" data-project-item data-domain="data_eng|bi_viz" data-tech="ETL (Talend / DataStage)|PostgreSQL|Java / Spring Boot|BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill" data-i18n="role_fullstack">Full Stack Developer</span>
-                        </div>
-                        <h4 class="card-title">Data Warehouse &amp; Business Intelligence System</h4>
-                        <div class="card-company">Solecode</div>
-                        <p class="card-desc" data-i18n="proj_dw_desc">
-                            Merancang arsitektur data warehouse enterprise untuk konsolidasi data multi-cabang, otomatisasi proses ETL harian, serta visualisasi indikator kinerja utama bisnis secara terpusat.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Talend</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Power BI</span>
-                            <span class="tech-tag">Java</span>
-                        </div>
-                        <a href="https://portfolio.solecode.id/portfolio/data-warehouse-and-business-intelligence-system" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_portfolio">Lihat Detail Portofolio</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- MKBD Reporting System -->
-                <article class="project-showcase-card" data-project-item data-domain="backend" data-tech="Java / Spring Boot|BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill" data-i18n="role_fullstack">Full Stack Developer</span>
-                        </div>
-                        <h4 class="card-title">MKBD Reporting System</h4>
-                        <div class="card-company">Solecode</div>
-                        <p class="card-desc" data-i18n="proj_mkbd_desc">
-                            Pengembangan sistem kalkulasi dan pelaporan kepatuhan Modal Kerja Bersih Disesuaikan (MKBD) dengan validasi formula keuangan ketat sesuai standar regulasi pasar modal.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Java Spring Boot</span>
-                            <span class="tech-tag">Financial Analytics</span>
-                        </div>
-                        <a href="https://portfolio.solecode.id/portfolio/mkbd-reporting-system" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_portfolio">Lihat Detail Portofolio</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Screening 3 -->
-                <article class="project-showcase-card" data-project-item data-domain="backend" data-tech="REST API / Integration">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill" data-i18n="role_support">Support Developer</span>
-                        </div>
-                        <h4 class="card-title">Screening 3: Acquisition Data Entry Module</h4>
-                        <div class="card-company">Solecode</div>
-                        <p class="card-desc" data-i18n="proj_screen_desc">
-                            Rekayasa ulang antarmuka formulir data entry dan alur verifikasi data pelanggan untuk mengoptimalkan kecepatan akuisisi dan validasi data pengguna baru.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">WaveMaker</span>
-                            <span class="tech-tag">REST API</span>
-                            <span class="tech-tag">UX Re-engineering</span>
-                        </div>
-                        <a href="https://portfolio.solecode.id/portfolio/screening-3-re-engineering-acquisition-full-data-entry-module" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_portfolio">Lihat Detail Portofolio</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Category 2: Personal Projects & Esports Analytics Roadmap -->
-        <section class="project-category-block">
-            <div class="category-header">
-                <div class="category-icon"><i class='bx bx-code-alt'></i></div>
-                <div>
-                    <h3 data-i18n="cat_personal_title">Proyek Pribadi &amp; Riset R&amp;D</h3>
-                    <p class="category-subtitle" data-i18n="cat_personal_desc">Eksplorasi independen di bidang functional programming, pengujian pipeline data sintesis, dan ekosistem analitik esports.</p>
-                </div>
-            </div>
-
-            <!-- ScrimMate Suite: Feature Showcase with Roadmap -->
-            <article class="scrimmate-hero-card" data-project-item data-domain="data_sci" data-tech="Python|NestJS / Node.js|Data Quality &amp; Modeling">
-                <div class="scrimmate-header">
-                    <div class="scrimmate-meta">
-                        <span class="status-badge badge-ongoing" data-i18n="badge_ongoing">Sedang Berjalan</span>
-                        <span class="role-pill" data-i18n="role_creator">Kreator &amp; Lead Researcher</span>
-                    </div>
-                    <h4>ScrimMate: Esports Analytics &amp; Drafting Suite</h4>
-                    <p class="scrimmate-intro" data-i18n="scrimmate_intro">
-                        Ekosistem analitik dan persiapan tim esports komprehensif yang dirancang untuk mendukung pengambilan keputusan drafting berbasis data statistik dan kecerdasan buatan. Terbagi menjadi 5 fase terencana:
-                    </p>
-                </div>
-
-                <div class="roadmap-grid">
-                    <div class="roadmap-item completed-phase">
-                        <div class="phase-number" data-i18n="phase_1_tag">Fase 1</div>
-                        <h5>ScrimMate App</h5>
-                        <p data-i18n="phase_1_desc">Aplikasi drafting tim esports interaktif untuk simulasi skenario pick &amp; ban (selesai di lingkungan lokal).</p>
-                        <span class="phase-status phase-status-done"><i class='bx bx-check-circle'></i> <span data-i18n="phase_status_local">Selesai Lokal</span></span>
-                    </div>
-
-                    <div class="roadmap-item completed-phase">
-                        <div class="phase-number" data-i18n="phase_2_tag">Fase 2</div>
-                        <h5>Draft Data Collector</h5>
-                        <p data-i18n="phase_2_desc">Aplikasi pendamping (duplicate project) dari ScrimMate yang dirancang khusus untuk mengumpulkan dan mencatat data draft pertandingan turnamen secara manual.</p>
-                        <span class="phase-status phase-status-done"><i class='bx bx-check-circle'></i> <span data-i18n="phase_status_done">Selesai</span></span>
-                    </div>
-
-                    <div class="roadmap-item completed-phase">
-                        <div class="phase-number" data-i18n="phase_3_tag">Fase 3</div>
-                        <h5>OCR Pipeline</h5>
-                        <p data-i18n="phase_3_desc">Ekstraksi statistik scoreboard end-game menggunakan Computer Vision Template &amp; Contour Matching (cv2, Otsu Thresholding, EasyOCR), dipadukan dengan Smart Entity Matching (normalisasi leetspeak, fuzzy matching Ratcliff-Obershelp, &amp; draft anchoring) untuk sinkronisasi akurat ke data Ban-Picks.</p>
-                        <span class="phase-status phase-status-done"><i class='bx bx-check-circle'></i> <span data-i18n="phase_status_done">Selesai</span></span>
-                    </div>
-
-                    <div class="roadmap-item">
-                        <div class="phase-number" data-i18n="phase_4_tag">Fase 4</div>
-                        <h5>Match Winner Prediction</h5>
-                        <p data-i18n="phase_4_desc">Model machine learning prediksi probabilitas kemenangan tim per game dengan fitur murni hero draft.</p>
-                        <span class="phase-status phase-status-plan"><i class='bx bx-time'></i> <span data-i18n="phase_status_plan">Terencana</span></span>
-                    </div>
-
-                    <div class="roadmap-item">
-                        <div class="phase-number" data-i18n="phase_5_tag">Fase 5</div>
-                        <h5>Player Recruitment Matrix</h5>
-                        <p data-i18n="phase_5_desc">Riset variabel performa per role, perancangan matriks evaluasi, validasi data, dan aplikasi talent scouting.</p>
-                        <span class="phase-status phase-status-plan"><i class='bx bx-time'></i> <span data-i18n="phase_status_research">Riset &amp; Desain</span></span>
+        <!-- Filterable Catalog -->
+        <section class="editorial-section" style="padding-top: 56px;" aria-label="Project Catalog">
+            <div class="container">
+                <div class="catalog-controls">
+                    <div class="filter-tabs" id="project-filter-tabs" role="group" aria-label="Filter projects by category"></div>
+                    <div class="search-box">
+                        <label for="project-search-input" class="sr-only">Search projects</label>
+                        <input
+                            type="search"
+                            id="project-search-input"
+                            class="search-input"
+                            placeholder="Search title, stack, or topic..."
+                        >
                     </div>
                 </div>
-            </article>
 
-            <div class="portfolio-grid" style="margin-top: 25px;">
-                <!-- Haskell Data Quality -->
-                <article class="project-showcase-card" data-project-item data-domain="data_eng" data-tech="Haskell|Data Quality &amp; Modeling">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-github"><i class='bx bxl-github'></i> <span data-i18n="badge_opensource">Open Source</span></span>
-                            <span class="role-pill">Haskell</span>
-                        </div>
-                        <h4 class="card-title">Haskell Data Quality</h4>
-                        <div class="card-company" data-i18n="company_personal">Proyek Pribadi</div>
-                        <p class="card-desc" data-i18n="proj_haskell_desc">
-                            Eksplorasi penjaminan kualitas dan validasi integritas dataset memanfaatkan paradigma functional programming yang murni, matematis, dan type-safe di Haskell.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Haskell</span>
-                            <span class="tech-tag">Data Quality</span>
-                            <span class="tech-tag">Functional Programming</span>
-                        </div>
-                        <a href="https://github.com/dodhyk/haskell-data-quality" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_github">Lihat di GitHub</span> <i class='bx bx-link-external'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Dirty Dataset Generator -->
-                <article class="project-showcase-card" data-project-item data-domain="data_eng" data-tech="Python|Data Quality &amp; Modeling">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-streamlit"><i class='bx bx-globe'></i> <span data-i18n="badge_streamlit">Streamlit App</span></span>
-                            <span class="role-pill">Python</span>
-                        </div>
-                        <h4 class="card-title">Dirty Dataset Generator</h4>
-                        <div class="card-company" data-i18n="company_personal">Proyek Pribadi</div>
-                        <p class="card-desc" data-i18n="proj_dirty_desc">
-                            Generator data sintesis yang menyuntikkan berbagai anomali realistis (missing values, typo, inkonsistensi tipe data, outlier) untuk stress-testing pipeline pembersihan data dan model ML.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Streamlit</span>
-                            <span class="tech-tag">Data Synthesis</span>
-                            <span class="tech-tag">Data Quality Test</span>
-                        </div>
-                        <a href="https://dirty-dataset-generator.streamlit.app/" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_app">Buka Web App</span> <i class='bx bx-link-external'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Oyon Data Change Detection -->
-                <article class="project-showcase-card" data-project-item data-domain="data_eng|backend" data-tech="PostgreSQL|Docker / OpenShift|Data Quality &amp; Modeling|.NET 8">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-ongoing" data-i18n="badge_in_progress">In Progress</span>
-                            <span class="role-pill">.NET 8 • React</span>
-                        </div>
-                        <h4 class="card-title">Oyon: Data Change Detection Platform</h4>
-                        <div class="card-company" data-i18n="company_personal">Proyek Pribadi</div>
-                        <p class="card-desc" data-i18n="proj_oyon_desc">
-                            Platform deteksi perubahan dan perbandingan data (Data Difference Checking) berbasis .NET 8 Modular Monolith, React + TypeScript + Vite, PostgreSQL, dan Docker Compose. Dilengkapi envelope encryption AES-256-GCM dengan isolasi Local KEK di luar database (siap migrasi ke Cloud KMS/Vault/OpenBao), Nginx reverse proxy non-root, serta unit &amp; integration tests keamanan kredensial.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">.NET 8</span>
-                            <span class="tech-tag">React &amp; TypeScript</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Docker Compose</span>
-                            <span class="tech-tag">AES-256-GCM</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Category 3: Competition & Research Collaboration -->
-        <section class="project-category-block">
-            <div class="category-header">
-                <div class="category-icon"><i class='bx bx-trophy'></i></div>
-                <div>
-                    <h3 data-i18n="cat_competition_title">Proyek Kompetisi &amp; Kolaborasi Riset</h3>
-                    <p class="category-subtitle" data-i18n="cat_competition_desc">Analisis sains data olahraga kompetitif berbasis pelacakan spasial dan pergerakan taktis.</p>
+                <div class="catalog-grid" id="projects-catalog-grid">
+                    <!-- Populated by assets/js/projects-page.js -->
                 </div>
-            </div>
-
-            <div class="portfolio-grid">
-                <!-- Analytics Cup 2 -->
-                <article class="project-showcase-card full-width-card" data-project-item data-domain="data_sci" data-tech="Python">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-trophy"><i class='bx bx-award'></i> Analytics Cup 2</span>
-                            <span class="role-pill" data-i18n="role_collab">Kolaborator Riset</span>
-                        </div>
-                        <h4 class="card-title">From First Pressure to Defensive Response</h4>
-                        <div class="card-company" data-i18n="proj_cup_company">
-                            Kompetisi: Analytics Cup 2 • Berkolaborasi dengan <a href="https://github.com/dkruma/dkruma.github.io" target="_blank" rel="noopener noreferrer" style="color: var(--link-color); text-decoration: underline;">dkruma</a>
-                        </div>
-                        <p class="card-desc" data-i18n="proj_cup_desc">
-                            Proyek analitik sepak bola tingkat lanjut yang meneliti bagaimana sebuah momen tekanan awal (first pressure) memicu rantai respons defensif dari formasi tim lawan, dimodelkan menggunakan data event dan tracking spasial presisi tinggi.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Spatial Analytics</span>
-                            <span class="tech-tag">Sports Data Science</span>
-                            <span class="tech-tag">Predictive Modeling</span>
-                        </div>
-                        <a href="https://github.com/dodhyk/from-first-pressure-to-defensive-response" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_github">Lihat Repositori Analisis</span> <i class='bx bx-link-external'></i>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Category 4: Interactive Data Visualizations (Tableau Public) -->
-        <section class="project-category-block">
-            <div class="category-header">
-                <div class="category-icon"><i class='bx bx-bar-chart-alt-2'></i></div>
-                <div>
-                    <h3 data-i18n="cat_tableau_title">Visualisasi Data Interaktif (Tableau Public)</h3>
-                    <p class="category-subtitle" data-i18n="cat_tableau_desc">Kumpulan dashboard analitik interaktif yang menyajikan data epidemiologi, demografi, olahraga, dan komersial.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-grid">
-                <article class="project-showcase-card" data-project-item data-domain="bi_viz" data-tech="BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-tableau">Tableau Public</span>
-                        </div>
-                        <h4 class="card-title">Indonesia Daily Dashboard</h4>
-                        <p class="card-desc" data-i18n="tab_desc_daily">Dashboard analitik interaktif yang memetakan tren indikator harian dan parameter demografis utama di Indonesia secara visual dan informatif.</p>
-                        <a href="https://public.tableau.com/app/profile/dodhyk/viz/IndonesiaDailyDashboard/Dashboard1" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_tableau">Buka di Tableau</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-showcase-card" data-project-item data-domain="bi_viz" data-tech="BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-tableau">Tableau Public</span>
-                        </div>
-                        <h4 class="card-title">Covid-19 Case Analytics</h4>
-                        <p class="card-desc" data-i18n="tab_desc_covid">Visualisasi data multidimensi yang melacak laju sebaran infeksi, rasio kesembuhan, dan tren kurva statistik pandemi Covid-19.</p>
-                        <a href="https://public.tableau.com/app/profile/dodhyk/viz/Covid-19Case_16403500115720/Dashboard1" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_tableau">Buka di Tableau</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-showcase-card" data-project-item data-domain="bi_viz" data-tech="BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-tableau">Tableau Public</span>
-                        </div>
-                        <h4 class="card-title">PlayStation Games Global Sales</h4>
-                        <p class="card-desc" data-i18n="tab_desc_games">Eksplorasi visual performa komersial judul game PlayStation dunia berdasarkan genre, distribusi penjualan regional, dan generasi konsol.</p>
-                        <a href="https://public.tableau.com/app/profile/dodhyk/viz/PlaystationGamesStatisticGlobalSales/Dashboard1" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_tableau">Buka di Tableau</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-showcase-card" data-project-item data-domain="bi_viz" data-tech="BI &amp; Visualization">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-tableau">Tableau Public</span>
-                        </div>
-                        <h4 class="card-title">Manchester United Stats (FIFA 19)</h4>
-                        <p class="card-desc" data-i18n="tab_desc_mu">Analisis statistik komparatif performa pemain, persebaran atribut fisik dan teknis, serta evaluasi metrik formasi skuad.</p>
-                        <a href="https://public.tableau.com/app/profile/dodhyk/viz/ManchesterUnitedStatisticDashboardFifa19/Dashboard2" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_tableau">Buka di Tableau</span> <i class='bx bx-right-arrow-alt'></i>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Category 5: Professional Certifications & Credentials -->
-        <section class="project-category-block" data-static-category="true">
-            <div class="category-header">
-                <div class="category-icon"><i class='bx bx-certification'></i></div>
-                <div>
-                    <h3 data-i18n="cat_certs_title">Sertifikasi Profesional &amp; Kredensial</h3>
-                    <p class="category-subtitle" data-i18n="cat_certs_desc">Kredensial dan akreditasi resmi dalam bidang arsitektur data cloud, analitik data, dan metodologi software engineering.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-grid">
-                <!-- Databricks Fundamentals -->
-                <article class="project-showcase-card">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-databricks"><i class='bx bx-badge-check'></i> <span data-i18n="badge_accredited">Terakreditasi</span></span>
-                            <span class="role-pill">Databricks Academy</span>
-                        </div>
-                        <h4 class="card-title">Academy Accreditation - Databricks Fundamentals</h4>
-                        <div class="card-company">Databricks • Issued Nov 2026</div>
-                        <p class="card-desc" data-i18n="cert_dbx_desc">
-                            Validasi pemahaman komprehensif mengenai arsitektur Databricks Lakehouse, ekosistem Data Intelligence Platform, dan tata kelola data berbasis AI.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Databricks</span>
-                            <span class="tech-tag">Lakehouse Platform</span>
-                            <span class="tech-tag">Data Intelligence</span>
-                        </div>
-                        <a href="https://credentials.databricks.com/4788af55-bb4e-45d6-b2fd-d914f35d0d16" target="_blank" rel="noopener noreferrer" class="card-action-btn">
-                            <span data-i18n="btn_view_cert">Verifikasi Kredensial</span> <i class='bx bx-link-external'></i>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- DQLab Sales Analysis -->
-                <article class="project-showcase-card">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill">DQLab</span>
-                        </div>
-                        <h4 class="card-title">Project Data Analysis for Retail: Sales Performance</h4>
-                        <div class="card-company">DQLab Academy</div>
-                        <p class="card-desc" data-i18n="cert_dqlab_desc">
-                            Analisis performa penjualan ritel dan pertumbuhan bisnis end-to-end dengan agregasi metrik penjualan, tren produk, dan visualisasi kinerja operasional.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Data Analysis</span>
-                            <span class="tech-tag">Retail Analytics</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Python Data Science -->
-                <article class="project-showcase-card">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill">Certification</span>
-                        </div>
-                        <h4 class="card-title">Python - Data Science Certification</h4>
-                        <div class="card-company">Professional Certification</div>
-                        <p class="card-desc" data-i18n="cert_python_desc">
-                            Kompetensi analisis komputasi data, manipulasi struktur tabular, pemodelan statistik, dan machine learning menggunakan ekosistem Python.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Pandas</span>
-                            <span class="tech-tag">Machine Learning</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Agile Scrum -->
-                <article class="project-showcase-card">
-                    <div class="card-glass">
-                        <div class="card-top">
-                            <span class="status-badge badge-completed" data-i18n="badge_completed">Selesai</span>
-                            <span class="role-pill">Methodology</span>
-                        </div>
-                        <h4 class="card-title">Agile Development using Scrum Framework</h4>
-                        <div class="card-company">Professional Development</div>
-                        <p class="card-desc" data-i18n="cert_scrum_desc">
-                            Penerapan manajemen proyek perangkat lunak berbasis kerangka kerja Agile Scrum, kolaborasi sprint terstruktur, dan delivery produk adaptif.
-                        </p>
-                        <div class="card-tech-tags">
-                            <span class="tech-tag">Agile</span>
-                            <span class="tech-tag">Scrum</span>
-                            <span class="tech-tag">Project Management</span>
-                        </div>
-                    </div>
-                </article>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p data-i18n="footer_art_text">&copy; 2026 Dodhy Kurnia Rahmantyo • Built with passion</p>
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Dodhy Kurnia Rahmantyo</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="articles.html">Articles</a>
+                <a href="mailto:dodhyk29@gmail.com">Email</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Custom JS for language and theme toggle -->
-    <script src="assets/js/script.js?v=3.6"></script>
+    <!-- Scripts -->
+    <script src="assets/js/projects-data.js?v=4.0"></script>
+    <script src="assets/js/cat-tracker.js?v=4.0"></script>
+    <script src="assets/js/projects-page.js?v=4.0"></script>
 </body>
-
 </html>

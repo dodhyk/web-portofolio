@@ -1,98 +1,158 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="art_doc_title">Publikasi &amp; Artikel - Dodhy Kurnia Rahmantyo</title>
-    <meta name="description" content="Kumpulan artikel dan publikasi Medium oleh Dodhy Kurnia Rahmantyo seputar Data Science & Machine Learning.">
+    <title>Articles — Dodhy Kurnia Rahmantyo</title>
+    <meta name="description" content="Technical writing and machine learning / data analytics articles by Dodhy Kurnia Rahmantyo published on Medium.">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Articles — Dodhy Kurnia Rahmantyo">
+    <meta property="og:description" content="Technical publications on data analytics, predictive modeling, and machine learning.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dodhyk.github.io/web-portofolio/articles.html">
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Boxicons for Icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="assets/css/style.css?v=4.0">
+    <script src="assets/js/theme.js?v=4.0"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="index.html" class="logo"><i class='bx bx-left-arrow-alt'></i> <span data-i18n="nav_back">Kembali ke CV</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html" data-i18n="nav_cv">CV ATS</a></li>
-                <li><a href="projects.html" data-i18n="nav_projects">Proyek</a></li>
-                <li><a href="articles.html" class="active" data-i18n="nav_articles">Artikel</a></li>
-            </ul>
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <div class="lang-switch" role="group" aria-label="Pilihan Bahasa">
-                    <button type="button" class="lang-btn active" data-lang="id" id="btn-lang-id" title="Bahasa Indonesia">ID</button>
-                    <button type="button" class="lang-btn" data-lang="en" id="btn-lang-en" title="English">EN</button>
+    <!-- Header: Upper-left strictly empty; right-aligned navigation & theme switcher -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button
+                type="button"
+                class="mobile-menu-btn"
+                id="mobile-menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav-wrapper"
+            >
+                Menu
+            </button>
+
+            <div class="nav-wrapper" id="primary-nav-wrapper">
+                <nav aria-label="Primary Navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="theme-switcher" role="group" aria-label="Theme mode">
+                    <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" title="Light theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" title="Dark theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span>Dark</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" title="Follow system preference">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                        <span>System</span>
+                    </button>
                 </div>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Articles Section -->
-    <main class="section" style="min-height: 80vh;">
-        <div class="section-title">
-            <h2 data-i18n="art_page_title">Publikasi &amp; Artikel Teknis</h2>
-        </div>
-        <p class="portfolio-desc" data-i18n="art_page_desc">Kumpulan eksplorasi data, pemodelan prediktif machine learning, dan tutorial yang dipublikasikan di Medium.</p>
-        
-        <div class="portfolio-grid">
-            <a href="https://dodhykurnia.medium.com/analisis-faktor-jumlah-kunjungan-pariwisata-dki-jakarta-d2e5e7eb040" target="_blank" rel="noopener noreferrer" class="article-card">
-                <div class="card-glass">
-                    <i class='bx bx-news'></i>
-                    <h3 data-i18n="art_1_title">Analisis Faktor Jumlah Kunjungan Pariwisata DKI Jakarta</h3>
-                    <p data-i18n="art_1_desc">Menganalisis berbagai elemen pariwisata yang mempengaruhi jumlah kunjungan ke ibukota.</p>
-                    <span class="view-btn"><span data-i18n="art_read_btn">Baca di Medium</span> <i class='bx bx-right-arrow-alt'></i></span>
+    <main id="main-content">
+        <section class="page-hero">
+            <div class="container">
+                <p class="section-kicker" style="margin-bottom: 12px; display: block;">Technical Writing</p>
+                <h1 class="page-hero-title">Publications &amp; Articles</h1>
+                <p class="page-hero-desc">
+                    Data explorations, predictive modeling notes, and machine learning walkthroughs published on Medium.
+                </p>
+            </div>
+        </section>
+
+        <section class="editorial-section" style="padding-top: 48px;" aria-label="Published Articles">
+            <div class="container">
+                <div class="catalog-grid" style="padding-top: 0;">
+                    <article class="project-card">
+                        <div class="project-card-top">
+                            <span class="project-cat-label">Medium • Data Analysis</span>
+                            <span class="status-badge status-completed">Published</span>
+                        </div>
+                        <h2 class="project-title">Analisis Faktor Jumlah Kunjungan Pariwisata DKI Jakarta</h2>
+                        <p class="project-desc">Analyzing tourism elements and statistical factors influencing visitor volume to Jakarta.</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://dodhykurnia.medium.com/analisis-faktor-jumlah-kunjungan-pariwisata-dki-jakarta-d2e5e7eb040" target="_blank" rel="noopener noreferrer">Read on Medium &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-top">
+                            <span class="project-cat-label">Medium • Exploratory Analytics</span>
+                            <span class="status-badge status-completed">Published</span>
+                        </div>
+                        <h2 class="project-title">Analisis Data Streaming Lagu Spotify Indonesia</h2>
+                        <p class="project-desc">Exploring Indonesian streaming music trends and listener behavior patterns on Spotify.</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://dodhykurnia.medium.com/analisis-data-streaming-lagu-spotify-indonesia-4-dec-11-dec-c82df17b9424" target="_blank" rel="noopener noreferrer">Read on Medium &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-top">
+                            <span class="project-cat-label">Medium • Machine Learning</span>
+                            <span class="status-badge status-completed">Published</span>
+                        </div>
+                        <h2 class="project-title">Memprediksi Gagal Jantung dengan ML (Part 2)</h2>
+                        <p class="project-desc">Predictive modeling and evaluation for clinical heart failure datasets.</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://dodhykurnia.medium.com/memprediksi-gagal-jantung-dengan-machine-learning-part-2-e9075d2bd40b" target="_blank" rel="noopener noreferrer">Read on Medium &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-top">
+                            <span class="project-cat-label">Medium • Machine Learning</span>
+                            <span class="status-badge status-completed">Published</span>
+                        </div>
+                        <h2 class="project-title">Memprediksi Gagal Jantung dengan ML (Part 1)</h2>
+                        <p class="project-desc">Introduction to dataset ingestion and data preprocessing before model training.</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://dodhykurnia.medium.com/memprediksi-gagal-jantung-dengan-machine-learning-part-1-123f8cede0eb" target="_blank" rel="noopener noreferrer">Read on Medium &rarr;</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card is-wide">
+                        <div class="project-card-top">
+                            <span class="project-cat-label">Medium • Kaggle Walkthrough</span>
+                            <span class="status-badge status-completed">Published</span>
+                        </div>
+                        <h2 class="project-title">Prediksi “Titanic Survival” Dataset [Kaggle]</h2>
+                        <p class="project-desc">Practical walkthrough modeling Logistic Regression on the Kaggle Titanic survival dataset.</p>
+                        <div class="project-links">
+                            <a class="project-link" href="https://dodhykurnia.medium.com/prediksi-titanic-survival-dataset-kaggle-dengan-logistic-regression-733dcf080338" target="_blank" rel="noopener noreferrer">Read on Medium &rarr;</a>
+                        </div>
+                    </article>
                 </div>
-            </a>
-            <a href="https://dodhykurnia.medium.com/analisis-data-streaming-lagu-spotify-indonesia-4-dec-11-dec-c82df17b9424" target="_blank" rel="noopener noreferrer" class="article-card">
-                <div class="card-glass">
-                    <i class='bx bxl-spotify'></i>
-                    <h3 data-i18n="art_2_title">Analisis Data Streaming Lagu Spotify Indonesia</h3>
-                    <p data-i18n="art_2_desc">Eksplorasi data musik populer Indonesia dan perilaku pendengar di Spotify.</p>
-                    <span class="view-btn"><span data-i18n="art_read_btn">Baca di Medium</span> <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-            <a href="https://dodhykurnia.medium.com/memprediksi-gagal-jantung-dengan-machine-learning-part-2-e9075d2bd40b" target="_blank" rel="noopener noreferrer" class="article-card">
-                <div class="card-glass">
-                    <i class='bx bx-pulse'></i>
-                    <h3 data-i18n="art_3_title">Memprediksi Gagal Jantung dengan ML (Part 2)</h3>
-                    <p data-i18n="art_3_desc">Lanjutan proses machine learning dan pemodelan prediktif untuk data klinis pasien gagal jantung.</p>
-                    <span class="view-btn"><span data-i18n="art_read_btn">Baca di Medium</span> <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-            <a href="https://dodhykurnia.medium.com/memprediksi-gagal-jantung-dengan-machine-learning-part-1-123f8cede0eb" target="_blank" rel="noopener noreferrer" class="article-card">
-                <div class="card-glass">
-                    <i class='bx bx-pulse'></i>
-                    <h3 data-i18n="art_4_title">Memprediksi Gagal Jantung dengan ML (Part 1)</h3>
-                    <p data-i18n="art_4_desc">Pendahuluan: Membaca dataset dan persiapan preprocessing data sebelum pelatihan model prediksi.</p>
-                    <span class="view-btn"><span data-i18n="art_read_btn">Baca di Medium</span> <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-            <a href="https://dodhykurnia.medium.com/prediksi-titanic-survival-dataset-kaggle-dengan-logistic-regression-733dcf080338" target="_blank" rel="noopener noreferrer" class="article-card">
-                <div class="card-glass">
-                    <i class='bx bx-ship'></i>
-                    <h3 data-i18n="art_5_title">Prediksi “Titanic Survival” Dataset [Kaggle]</h3>
-                    <p data-i18n="art_5_desc">Sebuah tutorial praktis memodelkan Logistic Regression untuk tantangan legendaris dari Kaggle.</p>
-                    <span class="view-btn"><span data-i18n="art_read_btn">Baca di Medium</span> <i class='bx bx-right-arrow-alt'></i></span>
-                </div>
-            </a>
-        </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p data-i18n="footer_art_text">&copy; 2026 Dodhy Kurnia Rahmantyo • Built with passion</p>
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Dodhy Kurnia Rahmantyo</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="mailto:dodhyk29@gmail.com">Email</a>
+            </div>
         </div>
     </footer>
-
-    <!-- Custom JS for language and theme toggle -->
-    <script src="assets/js/script.js?v=3.6"></script>
 </body>
 </html>

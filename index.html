@@ -1,294 +1,668 @@
 <!DOCTYPE html>
-
-<html lang="id">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n="doc_title">Dodhy Kurnia Rahmantyo - CV ATS &amp; Portofolio</title>
-<meta content="CV ATS dan Portofolio Dodhy Kurnia Rahmantyo - Full Stack Developer &amp; Data Scientist." name="description"/>
-<!-- Google Fonts: Serif for authentic ATS typography + clean sans for UI controls -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Boxicons for Icons -->
-<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
-<!-- Custom CSS -->
-<link href="assets/css/style.css" rel="stylesheet"/>
-<!-- html2pdf.js for direct ATS PDF generation -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodhy Kurnia Rahmantyo — Data Engineer &amp; Backend Software Engineer</title>
+    <meta name="description" content="Engineering systems, exploring data, and understanding performance. Portfolio of Dodhy Kurnia Rahmantyo — Data Engineer and Backend Software Engineer.">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Dodhy Kurnia Rahmantyo — Data Engineer &amp; Backend Software Engineer">
+    <meta property="og:description" content="I build reliable data pipelines and backend systems, combining software engineering practices with data-driven problem solving.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dodhyk.github.io/web-portofolio/">
+
+    <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (Body), JetBrains Mono (Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="assets/css/style.css?v=4.0">
+    <script src="assets/js/theme.js?v=4.0"></script>
 </head>
 <body>
-<!-- Floating Top Toolbar (Hidden on print/PDF) -->
-<header class="ats-toolbar no-print">
-<div class="toolbar-container">
-<div class="toolbar-brand">
-<span class="brand-badge" data-i18n="brand_badge">CV ATS</span>
-<span class="brand-name">Dodhy Kurnia Rahmantyo</span>
-</div>
-<div class="toolbar-actions">
-<!-- Bilingual Switcher: ID | EN -->
-<div aria-label="Pilihan Bahasa / Language Selection" class="lang-switch" role="group">
-<button class="lang-btn active" data-lang="id" id="btn-lang-id" title="Bahasa Indonesia" type="button">ID</button>
-<button class="lang-btn" data-lang="en" id="btn-lang-en" title="English" type="button">EN</button>
-</div>
-<a class="toolbar-btn" href="projects.html" title="Lihat Portofolio &amp; Proyek Lengkap">
-<i class="bx bx-grid-alt"></i>
-<span data-i18n="btn_projects">Proyek</span>
-</a>
-<button class="toolbar-btn toolbar-btn-primary" id="download-cv-btn" title="Unduh format PDF ATS" type="button">
-<i class="bx bx-download"></i>
-<span data-i18n="btn_download">Download CV</span>
-</button>
-</div>
-</div>
-</header>
-<!-- Main ATS Document Container -->
-<div class="cv-wrapper">
-<main class="ats-document" id="cv-content"><header class="ats-header">
-<h1 class="ats-name">Dodhy Kurnia Rahmantyo</h1>
-<p class="ats-role" data-i18n="header_role">Data Engineer &amp; Backend Software Engineer</p>
-<div class="ats-contact-bar">
-<span class="ats-contact-item ats-phone-pdf-only">
-<i class="bx bx-phone"></i> +62 812-3021-9922 <span class="ats-sep">|</span>
-</span>
-<a class="ats-contact-link" href="mailto:dodhyk29@gmail.com">
-<i class="bx bx-envelope"></i> dodhyk29@gmail.com
-                    </a>
-<span class="ats-sep">|</span>
-<a class="ats-contact-link" href="https://www.linkedin.com/in/dodhy-kurnia-rahmantyo" rel="noopener noreferrer" target="_blank">
-<i class="bx bxl-linkedin-square"></i> LinkedIn
-                    </a>
-<span class="ats-sep">|</span>
-<span class="ats-contact-item">
-<i class="bx bx-map"></i> <span data-i18n="contact_location">Jember, Indonesia (Open to Relocation)</span>
-</span>
-</div>
-</header><section class="ats-section">
-<h2 class="ats-section-title" data-i18n="sec_profile_title">Profil</h2>
-<div class="ats-divider"></div>
-<p class="ats-text" data-i18n="sec_profile_text">
-                    Full Stack Developer dan Data Scientist lulusan D4 Teknik Informatika Politeknik Negeri Jember dengan rekam jejak dalam pengembangan aplikasi web enterprise, arsitektur backend, serta pemrosesan data analitik dan pemodelan prediktif. Berpengalaman membangun RESTful API performa tinggi menggunakan Java dan Spring Boot, mengintegrasikan alur ETL data warehouse dengan Talend Data Studio, serta merancang visualisasi data interaktif dengan Power BI, Apache Superset, dan Tableau. Terbiasa bekerja secara sistematis, adaptif terhadap inovasi teknologi, serta memiliki komitmen kuat dalam menciptakan solusi komputasi yang efisien dan andal.
-                </p>
-</section><section class="ats-section">
-<h2 class="ats-section-title" data-i18n="sec_skills_title">Kemampuan Utama</h2>
-<div class="ats-divider"></div>
-<div class="ats-skills-grid">
-<ul class="ats-list">
-<li data-i18n="skill_1">Data Engineering &amp; ETL (Talend, IBM DataStage)</li>
-<li data-i18n="skill_2">Database PostgreSQL (Window Functions, CTEs, Indexing)</li>
-<li data-i18n="skill_3">Java (Spring Boot) &amp; NestJS (Node.js)</li>
-<li data-i18n="skill_4">Python (FastAPI, Pandas, NumPy, pytest)</li>
-<li data-i18n="skill_5">Cloud &amp; Lakehouse: Databricks Fundamentals</li>
-<li data-i18n="skill_6">Docker &amp; Red Hat OpenShift Containerization</li>
-</ul>
-<ul class="ats-list">
-<li data-i18n="skill_7">CI/CD Automation (GitLab CI, GitHub Actions)</li>
-<li data-i18n="skill_8">RESTful API Architecture &amp; Microservices</li>
-<li data-i18n="skill_9">Data Modeling, Star Schema &amp; Data Lineage</li>
-<li data-i18n="skill_10">Data Quality Assurance &amp; Automated Testing</li>
-<li data-i18n="skill_11">Business Intelligence: Power BI &amp; Apache Superset</li>
-<li data-i18n="skill_12">Agile Development &amp; Scrum Framework</li>
-</ul>
-</div>
-</section><section class="ats-section">
-<h2 class="ats-section-title" data-i18n="sec_exp_title">Pengalaman Kerja</h2>
-<div class="ats-divider"></div>
-<!-- Solecode -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title" data-i18n="exp_sole_title">Full-Stack Developer (Data Engineering &amp; Backend Systems)</h3>
-<span class="ats-item-date" data-i18n="exp_sole_date">Okt 2022 – Sekarang</span>
-</div>
-<div class="ats-item-subtitle">Solecode</div>
-<ul class="ats-list"><li data-i18n="exp_sole_0a">Memimpin arsitektur backend sistem IoT &amp; mobility (ISS EV Charging dan ISS Fuel Alat Berat) berbasis NestJS dan Node.js untuk telemetri real-time, audit log konsumsi daya, dan tracking armada industri.</li><li data-i18n="exp_sole_0b">Bertindak sebagai Data Engineer pada proyek Medco Data Management menggunakan IBM Cloud Pak for Data: membangun pipeline ETL DataStage, pemetaan data lineage, integrasi database enterprise untuk kueri terpusat, dan migrasi stored procedure warisan klien ke job DataStage.</li><li data-i18n="exp_sole_1">Merancang pipeline batch ETL pada Talend Data Studio dari berbagai sumber (CSV/Excel, MySQL, PostgreSQL) ke skema analitik PostgreSQL, memproses 10k–50k baris per batch dan memangkas waktu kerja manual sebesar 60%.</li><li data-i18n="exp_sole_2">Menerapkan validasi data quality otomatis pada pipeline (deduplikasi data, penanganan nilai null, type casting, serta formula kalkulasi bisnis sesuai kebutuhan klien).</li><li data-i18n="exp_sole_3">Mengoptimalkan kueri SQL analitik kompleks pada PostgreSQL menggunakan window functions (ROW_NUMBER, RANK, LEAD/LAG), CTEs, dan indexing guna mempercepat agregasi data.</li><li data-i18n="exp_sole_4">Membangun layanan RESTful API enterprise dengan Java Spring Boot (sistem kepatuhan MKBD); mengontainerisasi aplikasi dengan Docker serta deployment pada Linux dan Red Hat OpenShift via GitLab CI &amp; GitHub Actions.</li><li data-i18n="exp_sole_5">Merancang laporan eksekutif dan dashboard interaktif di Power BI yang terhubung langsung ke data mart untuk mendukung keputusan strategis manajemen.</li></ul>
-</div>
-<!-- Labbola -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title" data-i18n="role_ds">Data Scientist</h3>
-<span class="ats-item-date" data-i18n="exp_lab_date">Jun 2022 – Sep 2022</span>
-</div>
-<div class="ats-item-subtitle">Labbola Sports Statistics &amp; Data Management</div>
-<ul class="ats-list">
-<li data-i18n="exp_lab_1">Menganalisis dataset statistik dan historis berskala besar untuk kebutuhan predictive modeling dan evaluasi performa kuantitatif.</li>
-<li data-i18n="exp_lab_2">Mengembangkan model prediksi statistik menggunakan Python dan R guna memproyeksikan metrik dan estimasi probabilitas hasil.</li>
-<li data-i18n="exp_lab_3">Berkolaborasi aktif merancang teknik pembersihan data, feature engineering, serta optimasi pipeline pelatihan model machine learning.</li>
-<li data-i18n="exp_lab_4">Melakukan validasi data secara berkala dan mempresentasikan actionable insights kepada jajaran pemangku kepentingan (stakeholders).</li>
-</ul>
-</div>
-<!-- DataIns -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title" data-i18n="role_intern">Engineer Intern</h3>
-<span class="ats-item-date" data-i18n="exp_datains_date">Sep 2021 – Jan 2022</span>
-</div>
-<div class="ats-item-subtitle">DataIns | PT Global Data Inspirasi</div>
-<ul class="ats-list">
-<li data-i18n="exp_datains_1">Mengonfigurasi dan mengoperasikan platform Apache Superset untuk perancangan visualisasi data eksploratif.</li>
-<li data-i18n="exp_datains_2">Merancang skema relasional, memelihara integritas, dan mengoptimalkan performa kueri basis data PostgreSQL.</li>
-<li data-i18n="exp_datains_3">Berkontribusi dalam riset penyesuaian fungsional dan kustomisasi kode pada ekosistem open-source Apache Superset.</li>
-</ul>
-</div>
-</section><section class="ats-section" id="portofolio-section">
-<h2 class="ats-section-title" data-i18n="sec_projects_title">Portofolio &amp; Proyek</h2>
-<div class="ats-divider"></div>
-<!-- Solecode Professional Projects -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://portfolio.solecode.id/portfolio/data-warehouse-and-business-intelligence-system" rel="noopener noreferrer" target="_blank">Data Warehouse and Business Intelligence System</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_fullstack">Full Stack Developer</span>
-</div>
-<div class="ats-item-subtitle">Solecode</div>
-<ul class="ats-list">
-<li data-i18n="proj_dw_1">Mengembangkan arsitektur data warehouse terpusat untuk pelaporan bisnis terintegrasi dan konsolidasi data multi-sistem.</li>
-<li data-i18n="proj_dw_2">Membangun alur ETL dan data warehouse yang memungkinkan pelaporan real-time serta dashboard analitik eksekutif.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://portfolio.solecode.id/portfolio/mkbd-reporting-system" rel="noopener noreferrer" target="_blank">MKBD Reporting System</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_fullstack">Full Stack Developer</span>
-</div>
-<div class="ats-item-subtitle">Solecode</div>
-<ul class="ats-list">
-<li data-i18n="proj_mkbd_1">Merancang dan merekayasa sistem pelaporan berkala Modal Kerja Bersih Disesuaikan (MKBD) untuk monitoring rasio finansial secara akurat.</li>
-<li data-i18n="proj_mkbd_2">Mengoptimalkan pemrosesan kalkulasi formula keuangan kompleks guna menjamin kepatuhan ketat terhadap standar regulasi pasar modal.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://portfolio.solecode.id/portfolio/screening-3-re-engineering-acquisition-full-data-entry-module" rel="noopener noreferrer" target="_blank">Screening 3: Re-engineering Acquisition Full Data Entry Module</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_support">Support Developer</span>
-</div>
-<div class="ats-item-subtitle">Solecode</div>
-<ul class="ats-list">
-<li data-i18n="proj_screen_1">Mendukung proses rekayasa ulang (re-engineering) modul entri data akuisisi pelanggan untuk memangkas waktu verifikasi dan meminimalkan galat input manual.</li>
-<li data-i18n="proj_screen_2">Berkontribusi pada sinkronisasi komponen antarmuka pengguna serta integrasi validasi data backend.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://portfolio.solecode.id/portfolio/membership-management-for-finance-market-segment" rel="noopener noreferrer" target="_blank">Membership Management for Finance Market Segment</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_support">Support Developer</span>
-</div>
-<div class="ats-item-subtitle">Solecode</div>
-<ul class="ats-list">
-<li data-i18n="proj_member_1">Membantu pembangunan sistem manajemen keanggotaan terstruktur khusus segmen pasar keuangan.</li>
-<li data-i18n="proj_member_2">Mengimplementasikan modul administrasi peran pengguna, audit log aktivitas transaksi, serta alur otorisasi berjenjang.</li>
-</ul>
-</div>
-<!-- Tableau Visualizations -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://public.tableau.com/app/profile/dodhyk/viz/IndonesiaDailyDashboard/Dashboard1" rel="noopener noreferrer" target="_blank">Indonesia Daily Dashboard</a>
-</h3>
-<span class="ats-item-date">Tableau Public</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="tab_sub_daily">Visualisasi Data Interaktif</div>
-<ul class="ats-list">
-<li data-i18n="tab_desc_daily">Dashboard analitik interaktif yang memetakan tren indikator harian dan parameter demografis utama di Indonesia secara visual dan informatif.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://public.tableau.com/app/profile/dodhyk/viz/Covid-19Case_16403500115720/Dashboard1" rel="noopener noreferrer" target="_blank">Covid-19 Case Analytics Dashboard</a>
-</h3>
-<span class="ats-item-date">Tableau Public</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="tab_sub_covid">Visualisasi Data Epidemiologi</div>
-<ul class="ats-list">
-<li data-i18n="tab_desc_covid">Visualisasi data multidimensi yang melacak laju sebaran infeksi, rasio kesembuhan, dan tren kurva statistik pandemi Covid-19.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://public.tableau.com/app/profile/dodhyk/viz/PlaystationGamesStatisticGlobalSales/Dashboard1" rel="noopener noreferrer" target="_blank">PlayStation Games Global Sales Statistics</a>
-</h3>
-<span class="ats-item-date">Tableau Public</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="tab_sub_games">Visualisasi Analisis Pasar</div>
-<ul class="ats-list">
-<li data-i18n="tab_desc_games">Eksplorasi visual performa komersial judul game PlayStation dunia berdasarkan genre, distribusi penjualan regional, dan generasi konsol.</li>
-</ul>
-</div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://public.tableau.com/app/profile/dodhyk/viz/ManchesterUnitedStatisticDashboardFifa19/Dashboard2" rel="noopener noreferrer" target="_blank">Manchester United Stats (FIFA 19)</a>
-</h3>
-<span class="ats-item-date">Tableau Public</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="tab_sub_mu">Visualisasi Analitik Olahraga</div>
-<ul class="ats-list">
-<li data-i18n="tab_desc_mu">Analisis statistik komparatif performa pemain, persebaran atribut fisik dan teknis, serta evaluasi metrik formasi skuad.</li>
-</ul>
-</div>
-<!-- Analytics Cup 2 -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" href="https://github.com/dodhyk/from-first-pressure-to-defensive-response" rel="noopener noreferrer" target="_blank">Analytics Cup 2: From First Pressure to Defensive Response</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_collab">Kolaborator Riset</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="cup_subtitle">Kompetisi: Analytics Cup 2 • Berkolaborasi dengan dkruma</div>
-<ul class="ats-list">
-<li data-i18n="proj_cup_desc">Proyek analitik sepak bola tingkat lanjut yang meneliti rantai respons defensif dari momen tekanan awal lawan menggunakan pemodelan data spasial dan tracking event.</li>
-</ul>
-</div>
-<!-- Articles / Medium -->
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title">
-<a class="ats-project-link" data-i18n="art_title" href="articles.html">Publikasi &amp; Artikel Data Science &amp; Machine Learning</a>
-</h3>
-<span class="ats-item-date" data-i18n="role_author">Penulis / Author</span>
-</div>
-<div class="ats-item-subtitle">Medium Technical Publications</div>
-<ul class="ats-list">
-<li data-i18n="art_desc">Menulis 5+ artikel teknis mengenai implementasi machine learning klasifikasi gagal jantung, analisis tren streaming lagu Spotify Indonesia, serta model regresi logistik prediksi Titanic survival di Kaggle.</li>
-</ul>
-</div>
-</section><section class="ats-section">
-<h2 class="ats-section-title" data-i18n="sec_edu_title">Pendidikan</h2>
-<div class="ats-divider"></div>
-<div class="ats-item">
-<div class="ats-item-header">
-<h3 class="ats-item-title" data-i18n="edu_degree">D4 Teknik Informatika - Politeknik Negeri Jember</h3>
-<span class="ats-item-date" data-i18n="edu_grad">Lulus 2022</span>
-</div>
-<div class="ats-item-subtitle" data-i18n="edu_sub">Sarjana Terapan Komputer (S.Tr.Kom) • 2018 – 2022</div>
-<p class="ats-meta-text" data-i18n="edu_meta">
-<strong>Mata Kuliah Relevan:</strong> Rekayasa Perangkat Lunak, Struktur Data &amp; Algoritma, Basis Data Relasional, Machine Learning, Data Analytics, Pemrograman Berorientasi Objek.
-                    </p>
-</div>
-</section><section class="ats-section" id="certifications-section">
-<h2 class="ats-section-title" data-i18n="sec_cert_title">Sertifikat</h2>
-<div class="ats-divider"></div>
-<ul class="ats-list">
-<li data-i18n="cert_dbx"><a class="ats-project-link" href="https://credentials.databricks.com/4788af55-bb4e-45d6-b2fd-d914f35d0d16" rel="noopener noreferrer" target="_blank">Academy Accreditation - Databricks Fundamentals</a> – Databricks Academy (2026)</li>
-<li data-i18n="cert_1">Project Data Analysis for Retail: Sales Performance Report - DQLab</li>
-<li data-i18n="cert_2">Agile Development using Scrum Framework</li>
-<li data-i18n="cert_3">Python - Data Science Certification</li>
-</ul>
-</section><section class="ats-section"><h2 class="ats-section-title" data-i18n="sec_lang_title">Bahasa</h2><div class="ats-divider"></div><ul class="ats-list"><li data-i18n="lang_id">Bahasa Indonesia: Penutur Asli (Native)</li><li data-i18n="lang_en">Bahasa Inggris: Kemahiran Kerja Profesional (Professional Working Proficiency - Dokumentasi Teknis, Code Review, &amp; Komunikasi Bisnis)</li></ul></section></main>
-</div>
-<!-- Minimal Footer (Hidden on print) -->
-<footer class="ats-footer no-print">
-<p data-i18n="footer_text">© 2026 Dodhy Kurnia Rahmantyo • CV ATS &amp; Portofolio</p>
-</footer>
-<!-- Custom JS -->
-<script src="assets/js/script.js?v=3.6"></script>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header: Upper-left strictly empty; right-aligned navigation & theme switcher -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <button
+                type="button"
+                class="mobile-menu-btn"
+                id="mobile-menu-toggle"
+                aria-expanded="false"
+                aria-controls="primary-nav-wrapper"
+            >
+                Menu
+            </button>
+
+            <div class="nav-wrapper" id="primary-nav-wrapper">
+                <nav aria-label="Primary Navigation">
+                    <ul class="nav-links">
+                        <li><a href="index.html" aria-current="page">Home</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="theme-switcher" role="group" aria-label="Theme mode">
+                    <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" title="Light theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" title="Dark theme">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        <span>Dark</span>
+                    </button>
+                    <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" title="Follow system preference">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                        <span>System</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- A. Hero / Introduction -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-main">
+                        <p class="hero-role">Data Engineer &amp; Backend Software Engineer</p>
+                        <h1 class="hero-title">Engineering systems, exploring data, and understanding performance.</h1>
+                        <p class="hero-desc">
+                            I build reliable data pipelines and backend systems, combining software engineering practices with data-driven problem solving.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="projects.html" class="btn btn-primary">View Projects</a>
+                            <button type="button" class="btn btn-secondary" data-open-cv-modal>Download CV</button>
+                            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+                        </div>
+                    </div>
+
+                    <aside class="hero-aside" aria-label="Profile overview">
+                        <p class="aside-label">Dodhy Kurnia Rahmantyo</p>
+                        <ul class="aside-list">
+                            <li>
+                                <span class="aside-key">Focus</span>
+                                <span class="aside-val">Data &amp; Backend Systems</span>
+                            </li>
+                            <li>
+                                <span class="aside-key">Experience</span>
+                                <span class="aside-val">4+ Years (2021–Present)</span>
+                            </li>
+                            <li>
+                                <span class="aside-key">Research</span>
+                                <span class="aside-val">Data Quality &amp; Sports Analytics</span>
+                            </li>
+                            <li>
+                                <span class="aside-key">Publications</span>
+                                <span class="aside-val"><a href="articles.html" style="text-decoration: underline;">Technical Articles &rarr;</a></span>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- B. Professional Highlights -->
+        <section class="editorial-section" aria-label="Professional Highlights">
+            <div class="container">
+                <div class="highlights-grid">
+                    <div class="highlight-item">
+                        <span class="highlight-index">01</span>
+                        <h2 class="highlight-title">4+ Years Experience</h2>
+                        <p class="highlight-desc">Software and data engineering across enterprise systems and applied analytics.</p>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-index">02</span>
+                        <h2 class="highlight-title">Enterprise Data Integration</h2>
+                        <p class="highlight-desc">Batch ETL pipelines, stored procedure migration, and data lineage governance.</p>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-index">03</span>
+                        <h2 class="highlight-title">Backend Application Development</h2>
+                        <p class="highlight-desc">RESTful microservices and modular architectures in Java, Node.js, and Python.</p>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-index">04</span>
+                        <h2 class="highlight-title">Database Engineering</h2>
+                        <p class="highlight-desc">Relational schema modeling, analytical SQL, window functions, and indexing.</p>
+                    </div>
+                    <div class="highlight-item">
+                        <span class="highlight-index">05</span>
+                        <h2 class="highlight-title">Data Analytics &amp; BI</h2>
+                        <p class="highlight-desc">Executive reporting and exploratory dashboards in Power BI, Superset, and Tableau.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- C. Technical Expertise -->
+        <section class="editorial-section" aria-labelledby="expertise-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">01 / Technical Expertise</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="expertise-heading">Core Engineering Stack</h2>
+                        <p class="section-subtitle">Technologies applied across enterprise data integration, backend services, relational databases, and delivery pipelines.</p>
+                    </div>
+                </header>
+
+                <div class="expertise-grid">
+                    <div class="expertise-card">
+                        <h3 class="expertise-title">
+                            <span>Data Engineering</span>
+                            <span class="expertise-code">ETL &amp; Quality</span>
+                        </h3>
+                        <ul class="tag-list">
+                            <li class="tech-tag">IBM DataStage</li>
+                            <li class="tech-tag">Talend</li>
+                            <li class="tech-tag">ETL / Data Integration</li>
+                            <li class="tech-tag">Data Validation</li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <h3 class="expertise-title">
+                            <span>Backend Engineering</span>
+                            <span class="expertise-code">APIs &amp; Services</span>
+                        </h3>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Java</li>
+                            <li class="tech-tag">Spring Boot</li>
+                            <li class="tech-tag">Python</li>
+                            <li class="tech-tag">FastAPI</li>
+                            <li class="tech-tag">Node.js</li>
+                            <li class="tech-tag">NestJS</li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <h3 class="expertise-title">
+                            <span>Database Engineering</span>
+                            <span class="expertise-code">Modeling &amp; SQL</span>
+                        </h3>
+                        <ul class="tag-list">
+                            <li class="tech-tag">PostgreSQL</li>
+                            <li class="tech-tag">SQL Server</li>
+                            <li class="tech-tag">Oracle</li>
+                            <li class="tech-tag">MySQL</li>
+                            <li class="tech-tag">SQL Optimization</li>
+                        </ul>
+                    </div>
+
+                    <div class="expertise-card">
+                        <h3 class="expertise-title">
+                            <span>Infrastructure &amp; Analytics</span>
+                            <span class="expertise-code">Delivery &amp; BI</span>
+                        </h3>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Docker</li>
+                            <li class="tech-tag">OpenShift</li>
+                            <li class="tech-tag">CI/CD</li>
+                            <li class="tech-tag">Power BI</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- D. Featured Projects (Max 4) -->
+        <section class="editorial-section" aria-labelledby="featured-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">02 / Selected Work</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="featured-heading">Featured Projects</h2>
+                        <p class="section-subtitle">Selected enterprise engineering engagements and independent systems work.</p>
+                    </div>
+                </header>
+
+                <div class="featured-list">
+                    <article class="featured-row">
+                        <div class="featured-meta">
+                            <span class="featured-num">PROJECT 01</span>
+                            <span class="featured-cat">Enterprise Data Engineering</span>
+                        </div>
+                        <div class="featured-body">
+                            <div class="featured-title-row">
+                                <h3 class="featured-title">Medco Data Management</h3>
+                                <span class="status-badge status-completed">Completed</span>
+                            </div>
+                            <p class="featured-desc">
+                                Implemented enterprise data governance, multi-source data integration, data lineage mapping, and ETL pipeline automation using IBM Cloud Pak for Data and IBM DataStage, including migrating legacy stored procedures into maintainable DataStage jobs.
+                            </p>
+                            <ul class="tag-list">
+                                <li class="tech-tag">IBM Cloud Pak for Data</li>
+                                <li class="tech-tag">IBM DataStage</li>
+                                <li class="tech-tag">Data Lineage</li>
+                                <li class="tech-tag">Enterprise ETL</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="featured-row">
+                        <div class="featured-meta">
+                            <span class="featured-num">PROJECT 02</span>
+                            <span class="featured-cat">Enterprise Data Engineering</span>
+                        </div>
+                        <div class="featured-body">
+                            <div class="featured-title-row">
+                                <h3 class="featured-title">Data Warehouse &amp; BI System</h3>
+                                <span class="status-badge status-completed">Completed</span>
+                            </div>
+                            <p class="featured-desc">
+                                Designed centralized data warehouse schemas and automated daily batch ETL pipelines (10,000–50,000 records per batch) from CSV/Excel, MySQL, and PostgreSQL sources into PostgreSQL analytics tables connected to Power BI.
+                            </p>
+                            <ul class="tag-list">
+                                <li class="tech-tag">Talend</li>
+                                <li class="tech-tag">PostgreSQL</li>
+                                <li class="tech-tag">Power BI</li>
+                                <li class="tech-tag">Java</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="featured-row">
+                        <div class="featured-meta">
+                            <span class="featured-num">PROJECT 03</span>
+                            <span class="featured-cat">Backend Engineering</span>
+                        </div>
+                        <div class="featured-body">
+                            <div class="featured-title-row">
+                                <h3 class="featured-title">MKBD Reporting System</h3>
+                                <span class="status-badge status-completed">Completed</span>
+                            </div>
+                            <p class="featured-desc">
+                                Built enterprise RESTful API services in Java Spring Boot for Adjusted Net Working Capital (MKBD) regulatory compliance calculations, validation workflows, and financial ratio reporting.
+                            </p>
+                            <ul class="tag-list">
+                                <li class="tech-tag">Java</li>
+                                <li class="tech-tag">Spring Boot</li>
+                                <li class="tech-tag">REST APIs</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="featured-row">
+                        <div class="featured-meta">
+                            <span class="featured-num">PROJECT 04</span>
+                            <span class="featured-cat">Independent Project</span>
+                        </div>
+                        <div class="featured-body">
+                            <div class="featured-title-row">
+                                <h3 class="featured-title">Oyon — Data Change Detection Platform</h3>
+                                <span class="status-badge status-in-development">In Development</span>
+                            </div>
+                            <p class="featured-desc">
+                                A .NET 8 Modular Monolith and React + TypeScript + Vite platform for detecting data changes and checking dataset differences, designed around "Design for Production, Implement for MVP."
+                            </p>
+                            <div class="featured-detail">
+                                <strong>Architecture &amp; Security:</strong> Isolates credential encryption using AES-256-GCM envelope encryption where per-credential DEKs are wrapped by an external Local KEK mounted read-only outside PostgreSQL and Git, with an <code>IKeyManagementProvider</code> boundary ready for Cloud KMS, Vault, or OpenBao.
+                            </div>
+                            <ul class="tag-list">
+                                <li class="tech-tag">.NET 8</li>
+                                <li class="tech-tag">React &amp; TypeScript</li>
+                                <li class="tech-tag">PostgreSQL</li>
+                                <li class="tech-tag">Docker Compose</li>
+                                <li class="tech-tag">AES-256-GCM</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+
+                <a href="projects.html" class="section-footer-link">Explore full technical catalog &rarr;</a>
+            </div>
+        </section>
+
+        <!-- E. Beyond Engineering -->
+        <section class="editorial-section" aria-labelledby="beyond-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">03 / Beyond Engineering</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="beyond-heading">Technical Research &amp; Performance Analytics</h2>
+                        <p class="section-subtitle">Personal research directions applying quantitative modeling, spatial analysis, and structured data systems to competitive domains.</p>
+                    </div>
+                </header>
+
+                <div class="beyond-grid">
+                    <article class="beyond-card">
+                        <div>
+                            <p class="beyond-kicker">Research Direction 01</p>
+                            <h3 class="beyond-title">Esports Data &amp; Performance Research</h3>
+                            <p class="beyond-desc">
+                                Exploring competitive gaming through match data, player performance, draft analysis, and scouting systems.
+                            </p>
+                        </div>
+
+                        <div class="beyond-diagram" aria-hidden="true">
+                            <svg viewBox="0 0 360 90" fill="none">
+                                <rect x="10" y="25" width="84" height="40" rx="4" stroke="var(--border-strong)" fill="var(--surface)"/>
+                                <text x="52" y="49" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10">DRAFT STATE</text>
+                                <path d="M94 45H134" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <rect x="134" y="25" width="92" height="40" rx="4" stroke="var(--accent)" fill="var(--surface)"/>
+                                <text x="180" y="49" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">SYNERGY GRAPH</text>
+                                <path d="M226 45H266" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <rect x="266" y="25" width="84" height="40" rx="4" stroke="var(--border-strong)" fill="var(--surface)"/>
+                                <text x="308" y="49" text-anchor="middle" fill="var(--text-primary)" font-family="JetBrains Mono, monospace" font-size="10">SCOUT MATRIX</text>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <ul class="tag-list">
+                                <li class="tech-tag">Game Analytics</li>
+                                <li class="tech-tag">Player Scouting</li>
+                                <li class="tech-tag">Draft Analysis</li>
+                                <li class="tech-tag">Competitive Performance</li>
+                            </ul>
+                            <p class="beyond-note">Note: Personal R&amp;D initiatives (such as ScrimMate) are maintained separately from the professional engineering portfolio.</p>
+                        </div>
+                    </article>
+
+                    <article class="beyond-card">
+                        <div>
+                            <p class="beyond-kicker">Research Direction 02</p>
+                            <h3 class="beyond-title">Football Analytics &amp; Tactical Research</h3>
+                            <p class="beyond-desc">
+                                Exploring football through spatial data, tactical patterns, tracking analysis, and performance metrics.
+                            </p>
+                        </div>
+
+                        <div class="beyond-diagram" aria-hidden="true">
+                            <svg viewBox="0 0 360 90" fill="none">
+                                <rect x="10" y="10" width="340" height="70" rx="4" stroke="var(--border-strong)" fill="var(--surface)"/>
+                                <line x1="180" y1="10" x2="180" y2="80" stroke="var(--border)"/>
+                                <circle cx="180" cy="45" r="16" stroke="var(--border)"/>
+                                <circle cx="115" cy="48" r="4" fill="var(--accent)"/>
+                                <path d="M119 48L198 34" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                <circle cx="204" cy="33" r="4" stroke="var(--text-primary)" stroke-width="1.5" fill="var(--surface)"/>
+                                <circle cx="222" cy="54" r="4" stroke="var(--text-primary)" stroke-width="1.5" fill="var(--surface)"/>
+                                <circle cx="240" cy="42" r="4" stroke="var(--text-primary)" stroke-width="1.5" fill="var(--surface)"/>
+                                <text x="24" y="25" fill="var(--text-secondary)" font-family="JetBrains Mono, monospace" font-size="9">FIRST PRESSURE &rarr; DEFENSIVE RESPONSE</text>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <ul class="tag-list">
+                                <li class="tech-tag">Sports Analytics</li>
+                                <li class="tech-tag">Spatial Analysis</li>
+                                <li class="tech-tag">Tracking Data</li>
+                                <li class="tech-tag">Tactical Patterns</li>
+                            </ul>
+                            <p class="beyond-note">Includes collaborative competition research (Analytics Cup 2) and prior sports modeling work.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Feature: Currently Building (Pixel-Art Cat Progress Tracker) -->
+        <section class="editorial-section" aria-labelledby="building-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">04 / Active Build Log</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="building-heading">Currently Building</h2>
+                        <p class="section-subtitle">Separating ongoing professional responsibilities from active independent engineering builds.</p>
+                    </div>
+                </header>
+
+                <div class="building-grid">
+                    <div class="building-professional">
+                        <div>
+                            <span class="subblock-label">Professional Work</span>
+                            <h3 class="featured-title" style="font-size: 1.25rem; margin-bottom: 10px;">Currently working on enterprise data systems.</h3>
+                            <p class="project-desc">
+                                Working on data integration, ETL development, database engineering, and backend systems in a professional environment.
+                            </p>
+                        </div>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Data Integration</li>
+                            <li class="tech-tag">ETL Pipelines</li>
+                            <li class="tech-tag">Backend Systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="building-tracker-wrap" data-currently-building data-limit="1">
+                        <!-- Populated by assets/js/cat-tracker.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- F. Professional Experience -->
+        <section class="editorial-section" id="about" aria-labelledby="experience-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">05 / Career History</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="experience-heading">Professional Experience</h2>
+                        <p class="section-subtitle">Chronological progression across backend development, enterprise data integration, and applied data science.</p>
+                    </div>
+                </header>
+
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-header">
+                            <h3 class="timeline-role">Full-Stack Developer (Data Engineering &amp; Backend Systems)</h3>
+                            <span class="timeline-period">Oct 2022 – Present</span>
+                        </div>
+                        <p class="timeline-company">PT Solusi Kode Indonesia (Solecode)</p>
+                        <p class="timeline-summary">
+                            Designing and maintaining enterprise data integration pipelines, relational analytics schemas, and backend RESTful services.
+                        </p>
+                        <ul class="timeline-bullets">
+                            <li>Built batch ETL pipelines in Talend Data Studio (10,000–50,000 records/batch) from CSV/Excel, MySQL, and PostgreSQL to analytics-ready PostgreSQL schemas, cutting manual processing time by ~60%.</li>
+                            <li>Developed IBM DataStage ETL jobs, data lineage mappings, and stored procedure migrations on IBM Cloud Pak for Data.</li>
+                            <li>Engineered RESTful APIs using Java Spring Boot and NestJS (Node.js), containerized with Docker and deployed via GitLab CI / GitHub Actions on Linux and Red Hat OpenShift.</li>
+                            <li>Optimized analytical SQL queries (window functions, CTEs, indexing) and delivered executive dashboards in Power BI.</li>
+                        </ul>
+                        <ul class="tag-list">
+                            <li class="tech-tag">IBM DataStage</li>
+                            <li class="tech-tag">Talend</li>
+                            <li class="tech-tag">Java Spring Boot</li>
+                            <li class="tech-tag">NestJS</li>
+                            <li class="tech-tag">PostgreSQL</li>
+                            <li class="tech-tag">Docker &amp; OpenShift</li>
+                            <li class="tech-tag">Power BI</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-header">
+                            <h3 class="timeline-role">Data Scientist Intern</h3>
+                            <span class="timeline-period">Jun 2022 – Sep 2022</span>
+                        </div>
+                        <p class="timeline-company">Labbola Sports Statistics &amp; Data Management</p>
+                        <p class="timeline-summary">
+                            Applied statistical modeling and feature engineering to historical football datasets.
+                        </p>
+                        <ul class="timeline-bullets">
+                            <li>Cleaned and transformed historical Indonesian Liga 1 sports datasets using Python.</li>
+                            <li>Performed feature engineering and built predictive match outcome models using Python and R.</li>
+                            <li>Validated model outputs and presented quantitative findings to stakeholders.</li>
+                        </ul>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Python</li>
+                            <li class="tech-tag">R</li>
+                            <li class="tech-tag">Feature Engineering</li>
+                            <li class="tech-tag">Predictive Modeling</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-header">
+                            <h3 class="timeline-role">Engineer Intern</h3>
+                            <span class="timeline-period">Sep 2021 – Jan 2022</span>
+                        </div>
+                        <p class="timeline-company">DataIns | PT Global Data Inspirasi</p>
+                        <p class="timeline-summary">
+                            Contributed to open-source BI customization and relational database design.
+                        </p>
+                        <ul class="timeline-bullets">
+                            <li>Customized and configured Apache Superset for exploratory BI and analytics requirements.</li>
+                            <li>Designed PostgreSQL database schemas and integrated datasets with visualization tools.</li>
+                        </ul>
+                        <ul class="tag-list">
+                            <li class="tech-tag">Apache Superset</li>
+                            <li class="tech-tag">PostgreSQL</li>
+                            <li class="tech-tag">Business Intelligence</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- G. Certifications & Education -->
+        <section class="editorial-section" aria-labelledby="edu-cert-heading">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-kicker">06 / Credentials</span>
+                    <div class="section-heading-group">
+                        <h2 class="section-title" id="edu-cert-heading">Certifications &amp; Education</h2>
+                    </div>
+                </header>
+
+                <div class="edu-cert-grid">
+                    <div class="edu-box">
+                        <span class="subblock-label">Education</span>
+                        <h3 class="timeline-role" style="font-size: 1.125rem;">Sarjana Terapan Komputer (S.Tr.Kom)</h3>
+                        <p class="timeline-company" style="margin-bottom: 8px;">Teknik Informatika — Politeknik Negeri Jember</p>
+                        <p class="timeline-period" style="margin-bottom: 14px;">2018 – 2022</p>
+                        <p class="project-desc">
+                            Relevant Coursework: Software Engineering, Data Structures &amp; Algorithms, Relational Databases, Machine Learning, Data Analytics, Object-Oriented Programming.
+                        </p>
+                    </div>
+
+                    <div class="cert-box">
+                        <span class="subblock-label">Completed Certifications</span>
+                        <ul class="cert-list">
+                            <li class="cert-row">
+                                <div>
+                                    <p class="cert-name">Academy Accreditation - Databricks Fundamentals</p>
+                                    <p class="cert-issuer">Databricks Academy • Issued Nov 2026</p>
+                                </div>
+                                <a class="cert-link" href="https://credentials.databricks.com/4788af55-bb4e-45d6-b2fd-d914f35d0d16" target="_blank" rel="noopener noreferrer">Verify &rarr;</a>
+                            </li>
+                            <li class="cert-row">
+                                <div>
+                                    <p class="cert-name">Project Data Analysis for Retail: Sales Performance Report</p>
+                                    <p class="cert-issuer">DQLab Academy</p>
+                                </div>
+                                <span class="status-badge status-completed">Completed</span>
+                            </li>
+                            <li class="cert-row">
+                                <div>
+                                    <p class="cert-name">Python - Data Science Certification</p>
+                                    <p class="cert-issuer">Professional Certification</p>
+                                </div>
+                                <span class="status-badge status-completed">Completed</span>
+                            </li>
+                            <li class="cert-row">
+                                <div>
+                                    <p class="cert-name">Agile Development using Scrum Framework</p>
+                                    <p class="cert-issuer">Professional Development</p>
+                                </div>
+                                <span class="status-badge status-completed">Completed</span>
+                            </li>
+                        </ul>
+
+                        <div class="cert-divider">
+                            <span class="subblock-label">In Progress / Planned</span>
+                            <p class="project-desc" style="font-size: 0.875rem;">
+                                No active external certification currently listed as in progress. Upcoming cloud data engineering certifications will be added here once enrolled.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- H. Contact -->
+        <section class="editorial-section" id="contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="contact-panel">
+                    <div class="contact-copy">
+                        <span class="subblock-label">07 / Contact</span>
+                        <h2 class="section-title" id="contact-heading" style="margin-bottom: 12px;">Let's discuss data systems &amp; engineering.</h2>
+                        <p class="project-desc" style="margin-bottom: 20px;">
+                            Open to international Data Engineering and Backend Software Engineering opportunities, technical collaborations, and research discussions.
+                        </p>
+                        <button type="button" class="btn btn-secondary" data-open-cv-modal>Download ATS CVs</button>
+                    </div>
+
+                    <div class="contact-links">
+                        <a class="contact-link-row" href="mailto:dodhyk29@gmail.com">
+                            <span>Email</span>
+                            <span>dodhyk29@gmail.com &rarr;</span>
+                        </a>
+                        <a class="contact-link-row" href="https://www.linkedin.com/in/dodhy-kurnia-rahmantyo" target="_blank" rel="noopener noreferrer">
+                            <span>LinkedIn</span>
+                            <span>/in/dodhy-kurnia-rahmantyo &rarr;</span>
+                        </a>
+                        <a class="contact-link-row" href="https://github.com/dodhyk" target="_blank" rel="noopener noreferrer">
+                            <span>GitHub</span>
+                            <span>@dodhyk &rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Dodhy Kurnia Rahmantyo</span>
+            <div class="footer-links">
+                <a href="projects.html">Projects</a>
+                <a href="articles.html">Articles</a>
+                <a href="mailto:dodhyk29@gmail.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CV Download Modal -->
+    <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 class="modal-title" id="cv-modal-title">Download ATS CV</h2>
+                <button type="button" class="modal-close" id="cv-modal-close" aria-label="Close modal">Close</button>
+            </div>
+            <p class="project-desc">Select the role-specific CV format. Both tracks use a single-column, text-selectable ATS layout without a profile photo.</p>
+            <div class="cv-options">
+                <div class="cv-option-card">
+                    <div class="cv-option-head">
+                        <span class="cv-option-title">Data Engineer CV</span>
+                        <span class="status-badge status-completed">DOCX Ready</span>
+                    </div>
+                    <div class="cv-option-actions">
+                        <a class="btn btn-primary" href="Dodhy_Kurnia_Rahmantyo_Data_Engineer_CV.docx" download>Download DOCX</a>
+                        <span class="cv-note">PDF export pending upload (<code>Dodhy_Kurnia_Rahmantyo_Data_Engineer_CV.pdf</code>)</span>
+                    </div>
+                </div>
+
+                <div class="cv-option-card">
+                    <div class="cv-option-head">
+                        <span class="cv-option-title">Backend Software Engineer CV</span>
+                        <span class="status-badge status-completed">DOCX Ready</span>
+                    </div>
+                    <div class="cv-option-actions">
+                        <a class="btn btn-primary" href="Dodhy_Kurnia_Rahmantyo_Software_Engineer_CV.docx" download>Download DOCX</a>
+                        <span class="cv-note">PDF export pending upload (<code>Dodhy_Kurnia_Rahmantyo_Backend_Engineer_CV.pdf</code>)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/projects-data.js?v=4.0"></script>
+    <script src="assets/js/cat-tracker.js?v=4.0"></script>
 </body>
 </html>
