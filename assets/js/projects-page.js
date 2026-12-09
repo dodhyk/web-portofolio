@@ -2,8 +2,17 @@
  * Projects Catalog Renderer & Interactive Filter/Search
  */
 (function () {
+    const ORIGIN_META = {
+        office: { label: 'Office Project', cls: 'origin-office' },
+        self: { label: 'Self-work Project', cls: 'origin-self' },
+        research: { label: 'Research', cls: 'origin-research' }
+    };
+
     const CATEGORIES = [
         'All',
+        'Office Project',
+        'Self-work Project',
+        'Research',
         'Enterprise Data Engineering',
         'Backend Engineering',
         'Independent Projects',
@@ -13,6 +22,12 @@
 
     function statusClass(status) {
         return 'status-' + status.toLowerCase().replace(/\s+/g, '-');
+    }
+
+    function renderOriginBadge(origin) {
+        const meta = ORIGIN_META[origin];
+        if (!meta) return '';
+        return `<span class="origin-badge ${meta.cls}">${meta.label}</span>`;
     }
 
     function renderProjectCard(project) {
@@ -60,7 +75,10 @@
         return `
             <article class="project-card${isWide ? ' is-wide' : ''}">
                 <div class="project-card-top">
-                    <span class="project-cat-label">${project.category}</span>
+                    <div class="badge-group">
+                        ${renderOriginBadge(project.origin)}
+                        <span class="project-cat-label">${project.category}</span>
+                    </div>
                     <span class="status-badge ${statusClass(project.status)}">${project.status}</span>
                 </div>
                 <h3 class="project-title">${project.title}</h3>
@@ -78,7 +96,7 @@
         const grid = document.getElementById('projects-catalog-grid');
         if (!tabsContainer || !grid || !Array.isArray(window.PORTFOLIO_PROJECTS)) return;
 
-        let activeCategory = 'All';
+        let activeFilter = 'All';
         let searchQuery = '';
 
         function renderTabs() {
@@ -87,28 +105,37 @@
                     type="button"
                     class="filter-tab"
                     data-cat="${cat}"
-                    aria-pressed="${cat === activeCategory ? 'true' : 'false'}"
+                    aria-pressed="${cat === activeFilter ? 'true' : 'false'}"
                 >${cat}</button>
             `).join('');
 
             tabsContainer.querySelectorAll('.filter-tab').forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    activeCategory = btn.getAttribute('data-cat');
+                    activeFilter = btn.getAttribute('data-cat');
                     renderTabs();
                     renderGrid();
                 });
             });
         }
 
+        function matchesFilter(p) {
+            if (activeFilter === 'All') return true;
+            if (activeFilter === 'Office Project') return p.origin === 'office';
+            if (activeFilter === 'Self-work Project') return p.origin === 'self';
+            if (activeFilter === 'Research') return p.origin === 'research';
+            return p.category === activeFilter;
+        }
+
         function renderGrid() {
             const q = searchQuery.trim().toLowerCase();
             const filtered = window.PORTFOLIO_PROJECTS.filter((p) => {
-                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
-                if (!matchesCat) return false;
+                if (!matchesFilter(p)) return false;
                 if (!q) return true;
+                const originLabel = ORIGIN_META[p.origin] ? ORIGIN_META[p.origin].label : '';
                 const haystack = [
                     p.title,
                     p.category,
+                    originLabel,
                     p.description,
                     p.idea || '',
                     p.howItWorks || '',
