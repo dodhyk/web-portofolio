@@ -105,6 +105,9 @@ window.PORTFOLIO_PROJECTS = [
             { name: 'Frontend UI & API Workflows', weight: 10, completed: null },
             { name: 'Security & Integration Tests', weight: 10, completed: null }
         ],
+        links: [
+            { label: 'GitHub Repository', url: 'https://github.com/dodhyk/oyon' }
+        ],
         visibility: 'public'
     },
     {
