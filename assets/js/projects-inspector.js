@@ -256,31 +256,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return { headerHtml, bulletsHtml, stackHtml, linksHtml };
     }
 
-    function renderList() {
+    function buildListDom() {
         listContainer.innerHTML = PROJECTS.map((p, idx) => {
             const isActive = idx === activeIndex;
-            let mobileDetailHtml = '';
-            if (isActive) {
-                const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, false);
-                mobileDetailHtml = `
-                    <div class="vending-mobile-detail" role="region" aria-label="${p.title} details">
-                        ${headerHtml}
-                        <h3 class="vending-detail-title">${p.title}</h3>
-                        <div class="vending-detail-section">
-                            <h4>Context &amp; Objective</h4>
-                            <p>${p.context}</p>
-                        </div>
-                        <div class="vending-detail-section">
-                            <h4>What Was Built &amp; Technical Details</h4>
-                            <ul class="vending-detail-bullets">${bulletsHtml}</ul>
-                        </div>
-                        <div class="vending-detail-footer">
-                            <ul class="tag-list">${stackHtml}</ul>
-                            ${linksHtml}
-                        </div>
-                    </div>
-                `;
-            }
+            const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, false);
 
             return `
                 <li>
@@ -297,21 +276,64 @@ document.addEventListener('DOMContentLoaded', () => {
                         </span>
                         <span class="vending-item-num">${p.num}</span>
                     </button>
-                    ${mobileDetailHtml}
+                    <div class="vending-mobile-wrap${isActive ? ' is-open' : ''}" data-mobile-wrap="${idx}">
+                        <div class="vending-mobile-inner">
+                            <div class="vending-mobile-detail" role="region" aria-label="${p.title} details">
+                                ${headerHtml}
+                                <h3 class="vending-detail-title">${p.title}</h3>
+                                <div class="vending-detail-section">
+                                    <h4>Context &amp; Objective</h4>
+                                    <p>${p.context}</p>
+                                </div>
+                                <div class="vending-detail-section">
+                                    <h4>What Was Built &amp; Technical Details</h4>
+                                    <ul class="vending-detail-bullets">${bulletsHtml}</ul>
+                                </div>
+                                <div class="vending-detail-footer">
+                                    <ul class="tag-list">${stackHtml}</ul>
+                                    ${linksHtml}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </li>
             `;
         }).join('');
 
         listContainer.querySelectorAll('.vending-item').forEach((btn) => {
             btn.addEventListener('click', () => {
-                activeIndex = parseInt(btn.getAttribute('data-project-idx'), 10);
-                renderList();
-                renderDetail();
+                const idx = parseInt(btn.getAttribute('data-project-idx'), 10);
+                const isMobile = window.matchMedia('(max-width: 1024px)').matches;
+
+                if (isMobile && activeIndex === idx) {
+                    activeIndex = -1;
+                } else {
+                    activeIndex = idx;
+                }
+
+                updateActiveStates();
+                if (activeIndex >= 0) {
+                    renderDetail();
+                }
             });
         });
     }
 
+    function updateActiveStates() {
+        listContainer.querySelectorAll('.vending-item').forEach((btn) => {
+            const idx = parseInt(btn.getAttribute('data-project-idx'), 10);
+            const isActive = idx === activeIndex;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        listContainer.querySelectorAll('.vending-mobile-wrap').forEach((wrap) => {
+            const idx = parseInt(wrap.getAttribute('data-mobile-wrap'), 10);
+            wrap.classList.toggle('is-open', idx === activeIndex);
+        });
+    }
+
     function renderDetail() {
+        if (activeIndex < 0) return;
         const p = PROJECTS[activeIndex];
         const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, true);
 
@@ -339,6 +361,6 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    renderList();
+    buildListDom();
     renderDetail();
 });
