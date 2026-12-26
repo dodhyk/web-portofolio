@@ -225,36 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let activeIndex = 0;
 
-    function renderList() {
-        listContainer.innerHTML = PROJECTS.map((p, idx) => `
-            <li>
-                <button
-                    type="button"
-                    class="vending-item${idx === activeIndex ? ' is-active' : ''}"
-                    data-project-idx="${idx}"
-                    role="tab"
-                    aria-selected="${idx === activeIndex ? 'true' : 'false'}"
-                >
-                    <span class="vending-item-main">
-                        <span class="vending-item-sub">${p.originLabel}</span>
-                        <span class="vending-item-title">${p.shortTitle}</span>
-                    </span>
-                    <span class="vending-item-num">${p.num}</span>
-                </button>
-            </li>
-        `).join('');
-
-        listContainer.querySelectorAll('.vending-item').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                activeIndex = parseInt(btn.getAttribute('data-project-idx'), 10);
-                renderList();
-                renderDetail();
-            });
-        });
-    }
-
-    function renderDetail() {
-        const p = PROJECTS[activeIndex];
+    function buildDetailInnerHtml(p, includeHeader) {
         const total = String(PROJECTS.length).padStart(2, '0');
         const bulletsHtml = p.details.map((d) => `<li>${d}</li>`).join('');
         const stackHtml = p.stack.map((s) => `
@@ -267,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `<div class="project-links">${p.links.map((l) => `<a class="project-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} &rarr;</a>`).join('')}</div>`
             : '';
 
-        detailPanel.innerHTML = `
+        const headerHtml = includeHeader ? `
             <div class="vending-detail-header">
                 <div class="badge-group">
                     <span class="origin-badge ${originClass(p.origin)}">${p.originLabel}</span>
@@ -275,6 +246,77 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <span class="vending-counter">ITEM ${p.num} / ${total}</span>
             </div>
+        ` : `
+            <div class="badge-group">
+                <span class="origin-badge ${originClass(p.origin)}">${p.originLabel}</span>
+                <span class="status-badge ${statusClass(p.status)}">${p.status}</span>
+            </div>
+        `;
+
+        return { headerHtml, bulletsHtml, stackHtml, linksHtml };
+    }
+
+    function renderList() {
+        listContainer.innerHTML = PROJECTS.map((p, idx) => {
+            const isActive = idx === activeIndex;
+            let mobileDetailHtml = '';
+            if (isActive) {
+                const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, false);
+                mobileDetailHtml = `
+                    <div class="vending-mobile-detail" role="region" aria-label="${p.title} details">
+                        ${headerHtml}
+                        <h3 class="vending-detail-title">${p.title}</h3>
+                        <div class="vending-detail-section">
+                            <h4>Context &amp; Objective</h4>
+                            <p>${p.context}</p>
+                        </div>
+                        <div class="vending-detail-section">
+                            <h4>What Was Built &amp; Technical Details</h4>
+                            <ul class="vending-detail-bullets">${bulletsHtml}</ul>
+                        </div>
+                        <div class="vending-detail-footer">
+                            <ul class="tag-list">${stackHtml}</ul>
+                            ${linksHtml}
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <li>
+                    <button
+                        type="button"
+                        class="vending-item${isActive ? ' is-active' : ''}"
+                        data-project-idx="${idx}"
+                        role="tab"
+                        aria-selected="${isActive ? 'true' : 'false'}"
+                    >
+                        <span class="vending-item-main">
+                            <span class="vending-item-sub">${p.originLabel}</span>
+                            <span class="vending-item-title">${p.shortTitle}</span>
+                        </span>
+                        <span class="vending-item-num">${p.num}</span>
+                    </button>
+                    ${mobileDetailHtml}
+                </li>
+            `;
+        }).join('');
+
+        listContainer.querySelectorAll('.vending-item').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeIndex = parseInt(btn.getAttribute('data-project-idx'), 10);
+                renderList();
+                renderDetail();
+            });
+        });
+    }
+
+    function renderDetail() {
+        const p = PROJECTS[activeIndex];
+        const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, true);
+
+        detailPanel.innerHTML = `
+            ${headerHtml}
 
             <div class="vending-detail-screen">
                 <h3 class="vending-detail-title">${p.title}</h3>
