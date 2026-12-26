@@ -12,255 +12,65 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dodhyk.github.io/web-portofolio/">
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Poiret One (BioShock Art Deco Display), Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poiret+One&display=swap" rel="stylesheet">
 
     <!-- Design System CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=4.2">
-    <script src="assets/js/theme.js?v=4.2"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=6.1">
+    <script src="assets/js/theme.js?v=6.1"></script>
+    <script src="assets/js/projects-inspector.js?v=6.1"></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Header: Upper-left strictly empty; right-aligned navigation & theme switcher -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <button
-                type="button"
-                class="mobile-menu-btn"
-                id="mobile-menu-toggle"
-                aria-expanded="false"
-                aria-controls="primary-nav-wrapper"
-            >
-                Menu
-            </button>
-
-            <div class="nav-wrapper" id="primary-nav-wrapper">
-                <nav aria-label="Primary Navigation">
-                    <ul class="nav-links">
-                        <li><a href="index.html" aria-current="page">Home</a></li>
-                        <li><a href="projects.html">Projects</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </nav>
-
-                <div class="theme-switcher" role="group" aria-label="Theme mode">
-                    <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false" title="Light theme">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-                        <span>Light</span>
-                    </button>
-                    <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false" title="Dark theme">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        <span>Dark</span>
-                    </button>
-                    <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true" title="Follow system preference">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-                        <span>System</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
     <main id="main-content">
-        <!-- Hero (Minimal) -->
+        <!-- Hero (BioShock Art Deco Editorial & Main Menu Selector) -->
         <section class="hero-section">
             <div class="container">
-                <div class="hero-layout" style="padding-bottom: 48px;">
-                    <div class="hero-main" style="grid-column: span 12;">
-                        <p class="hero-role">Dodhy Kurnia Rahmantyo — Data Engineer &amp; Backend Software Engineer</p>
-                        <h1 class="hero-title" style="max-width: 22ch; margin-bottom: 28px;">Engineering systems, exploring data, and understanding performance.</h1>
-                        <div class="hero-actions">
-                            <a href="projects.html" class="btn btn-primary">View All Projects</a>
-                            <button type="button" class="btn btn-secondary" data-open-cv-modal>Download CV</button>
-                            <a href="#contact" class="btn btn-ghost">Contact</a>
+                <div class="deco-frame">
+                    <div class="hero-layout">
+                        <div class="hero-main">
+                            <p class="hero-role">Dodhy Kurnia Rahmantyo — Data Engineer &amp; Backend Software Engineer</p>
+                            <h1 class="hero-title">Engineering systems, exploring data, and understanding performance.</h1>
+                            <div class="hero-actions">
+                                <a href="#all-projects" class="btn btn-primary">View Projects</a>
+                                <button type="button" class="btn btn-secondary" data-open-cv-modal>Download CV</button>
+                                <a href="#contact" class="btn btn-ghost">Contact</a>
+                            </div>
                         </div>
+
+                        <nav class="rapture-menu-panel" aria-label="Quick section menu">
+                            <p class="rapture-menu-label">Portfolio Directory</p>
+                            <ul class="rapture-menu">
+                                <li><a href="#all-projects"><span><span class="rapture-menu-num">01</span>My All Projects &amp; Research</span><span>&rarr;</span></a></li>
+                                <li><a href="#speaking"><span><span class="rapture-menu-num">02</span>PyCon Speaker (2023 &amp; 2026)</span><span>&rarr;</span></a></li>
+                                <li><a href="#about"><span><span class="rapture-menu-num">03</span>Work History</span><span>&rarr;</span></a></li>
+                                <li><a href="#credentials"><span><span class="rapture-menu-num">04</span>Certification &amp; Education</span><span>&rarr;</span></a></li>
+                                <li><button type="button" data-open-cv-modal><span><span class="rapture-menu-num">05</span>Download ATS CV</span><span>&darr;</span></button></li>
+                            </ul>
+                        </nav>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 01. My All Projects and Research (Full 12-Grid Cards) -->
-        <section class="editorial-section" aria-labelledby="all-projects-heading">
+        <!-- 01. My All Projects and Research (BioShock Master-Detail Inspector) -->
+        <section class="editorial-section" id="all-projects" aria-labelledby="all-projects-heading">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-kicker">01 / Portfolio</span>
                     <div class="section-heading-group">
                         <h2 class="section-title" id="all-projects-heading">My All Projects and Research</h2>
                     </div>
                 </header>
 
-                <div class="home-projects-grid">
-                    <!-- Office Project 1 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-office">Office Project</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">Medco Data Management</h3>
-                        <p class="project-desc">
-                            Built enterprise ETL pipelines in IBM DataStage, mapped end-to-end data lineage on IBM Cloud Pak for Data, and migrated legacy stored procedures into maintainable DataStage jobs.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">IBM Cloud Pak for Data</li>
-                            <li class="tech-tag">IBM DataStage</li>
-                            <li class="tech-tag">Data Lineage</li>
-                            <li class="tech-tag">Enterprise ETL</li>
-                        </ul>
-                    </article>
-
-                    <!-- Office Project 2 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-office">Office Project</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">Data Warehouse &amp; BI System</h3>
-                        <p class="project-desc">
-                            Designed centralized PostgreSQL warehouse schemas and automated daily Talend batch ETL jobs (10k–50k rows/batch) from CSV/Excel, MySQL, and PostgreSQL into Power BI dashboards.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Talend</li>
-                            <li class="tech-tag">PostgreSQL</li>
-                            <li class="tech-tag">Power BI</li>
-                            <li class="tech-tag">Java</li>
-                        </ul>
-                    </article>
-
-                    <!-- Office Project 3 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-office">Office Project</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">MKBD Reporting System</h3>
-                        <p class="project-desc">
-                            Engineered RESTful backend services in Java Spring Boot for Adjusted Net Working Capital (MKBD) regulatory compliance calculations, validation workflows, and financial reporting.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Java</li>
-                            <li class="tech-tag">Spring Boot</li>
-                            <li class="tech-tag">REST APIs</li>
-                        </ul>
-                    </article>
-
-                    <!-- Office Project 4 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-office">Office Project</span>
-                            <span class="status-badge status-in-development">In Development</span>
-                        </div>
-                        <h3 class="featured-title">EV Charging &amp; Heavy Fleet Monitoring Systems</h3>
-                        <p class="project-desc">
-                            Built NestJS and Node.js backend services for electric vehicle charging session management, heavy equipment fuel telemetry, daily consumption audits, and OpenShift containerized delivery.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">NestJS</li>
-                            <li class="tech-tag">Node.js</li>
-                            <li class="tech-tag">PostgreSQL</li>
-                            <li class="tech-tag">Docker &amp; OpenShift</li>
-                        </ul>
-                    </article>
-
-                    <!-- Self-work Project 1 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-self">Self-work Project</span>
-                            <span class="status-badge status-in-development">In Development</span>
-                        </div>
-                        <h3 class="featured-title">Oyon — Data Change Detection Platform</h3>
-                        <p class="project-desc">
-                            Building a .NET 8 Modular Monolith and React + TypeScript + Vite platform for dataset difference checking, featuring PostgreSQL persistence, Docker Compose, and AES-256-GCM envelope encryption with isolated Local KEK.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">.NET 8</li>
-                            <li class="tech-tag">React &amp; TypeScript</li>
-                            <li class="tech-tag">PostgreSQL</li>
-                            <li class="tech-tag">Docker Compose</li>
-                            <li class="tech-tag">AES-256-GCM</li>
-                        </ul>
-                        <div class="project-links">
-                            <a class="project-link" href="https://github.com/dodhyk/oyon" target="_blank" rel="noopener noreferrer">GitHub Repository &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- Self-work Project 2 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-self">Self-work Project</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">Dirty Dataset Generator</h3>
-                        <p class="project-desc">
-                            Architected a modular synthetic data generator separating a FastAPI REST backend and Streamlit client to inject controlled row-level anomalies for stress-testing data cleaning pipelines, backed by pytest suites.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">FastAPI</li>
-                            <li class="tech-tag">Streamlit</li>
-                            <li class="tech-tag">pytest</li>
-                        </ul>
-                    </article>
-
-                    <!-- Self-work Project 3 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-self">Self-work Project</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">Haskell Data Quality Analyzer</h3>
-                        <p class="project-desc">
-                            Implemented a streaming CLI data quality analyzer in Haskell covering parsing, type inference, schema construction, stateful uniqueness checks, and quality reporting.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Haskell</li>
-                            <li class="tech-tag">Conduit</li>
-                            <li class="tech-tag">Megaparsec</li>
-                            <li class="tech-tag">CLI</li>
-                        </ul>
-                    </article>
-
-                    <!-- Research Project 1 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-research">Research</span>
-                            <span class="status-badge status-completed">Completed</span>
-                        </div>
-                        <h3 class="featured-title">Analytics Cup 2: First Pressure to Defensive Response</h3>
-                        <p class="project-desc">
-                            Researched how an initial pressing trigger initiates coordinated defensive formation shifts in football using event streams, spatial tracking data, and predictive modeling in Python.
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">Spatial Analytics</li>
-                            <li class="tech-tag">Tracking Data</li>
-                            <li class="tech-tag">Predictive Modeling</li>
-                        </ul>
-                    </article>
-
-                    <!-- Research Project 2 -->
-                    <article class="home-project-card">
-                        <div class="project-card-top">
-                            <span class="origin-badge origin-research">Research</span>
-                            <span class="status-badge status-further-development">Further Development</span>
-                        </div>
-                        <h3 class="featured-title">Esports Data &amp; Performance Research (ScrimMate R&amp;D)</h3>
-                        <p class="project-desc">
-                            Exploring competitive gaming through match data, draft analysis, player scouting, and automated scoreboard OCR extraction (cv2, Otsu thresholding, EasyOCR, fuzzy entity matching).
-                        </p>
-                        <ul class="tag-list">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">FastAPI</li>
-                            <li class="tech-tag">OpenCV &amp; EasyOCR</li>
-                            <li class="tech-tag">Game Analytics</li>
-                        </ul>
-                    </article>
+                <div class="vending-machine">
+                    <div class="vending-list-panel">
+                        <ul class="vending-list" id="vending-project-list" role="tablist" aria-label="Projects and Research List"></ul>
+                    </div>
+                    <div class="vending-detail-panel" id="vending-detail-panel" role="tabpanel" aria-live="polite"></div>
                 </div>
-
-                <a href="projects.html" class="section-footer-link">Filter all 12 projects by Office / Self-work / Research &rarr;</a>
             </div>
         </section>
 
@@ -268,7 +78,6 @@
         <section class="editorial-section" id="speaking" aria-labelledby="speaking-heading">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-kicker">02 / Speaking</span>
                     <div class="section-heading-group">
                         <h2 class="section-title" id="speaking-heading">PyCon Speaker</h2>
                     </div>
@@ -277,7 +86,7 @@
                 <div class="speaking-grid">
                     <article class="talk-card">
                         <div class="talk-meta">
-                            <span class="talk-event">PyCon 2023</span>
+                            <span class="talk-event">Broadcast // PyCon 2023</span>
                             <span class="talk-role">Speaker</span>
                         </div>
                         <h3 class="talk-title">Prediksi Pertandingan Liga 1 dengan Low-Code dan PyCaret</h3>
@@ -285,15 +94,24 @@
                             Presented a low-code machine learning workflow using PyCaret to predict Indonesian Liga 1 match outcomes (Home / Draw / Away) from historical match statistics, covering model comparison, 10-fold CV, ROC-AUC, and confusion matrix evaluation.
                         </p>
                         <ul class="tag-list">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">PyCaret</li>
-                            <li class="tech-tag">Sports Analytics</li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                                <span class="plasmid-label">Python</span>
+                            </li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                                <span class="plasmid-label">PyCaret</span>
+                            </li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                                <span class="plasmid-label">Sports Analytics</span>
+                            </li>
                         </ul>
                     </article>
 
                     <article class="talk-card">
                         <div class="talk-meta">
-                            <span class="talk-event">PyCon 2026</span>
+                            <span class="talk-event">Broadcast // PyCon 2026</span>
                             <span class="talk-role">Speaker</span>
                         </div>
                         <h3 class="talk-title">Force your friends to use Python using this VS Code Extension (Sneaky Changer)</h3>
@@ -301,9 +119,18 @@
                             Delivered a session introducing Sneaky Changer, a custom VS Code extension built to playfully steer teammates toward using Python in their editor workflow.
                         </p>
                         <ul class="tag-list">
-                            <li class="tech-tag">Python</li>
-                            <li class="tech-tag">VS Code Extension</li>
-                            <li class="tech-tag">Sneaky Changer</li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                                <span class="plasmid-label">Python</span>
+                            </li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+                                <span class="plasmid-label">VS Code Extension</span>
+                            </li>
+                            <li class="plasmid-badge">
+                                <span class="plasmid-medallion"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                                <span class="plasmid-label">Sneaky Changer</span>
+                            </li>
                         </ul>
                     </article>
                 </div>
@@ -314,7 +141,6 @@
         <section class="editorial-section" id="about" aria-labelledby="experience-heading">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-kicker">03 / Experience</span>
                     <div class="section-heading-group">
                         <h2 class="section-title" id="experience-heading">Work History</h2>
                     </div>
@@ -360,10 +186,9 @@
         </section>
 
         <!-- 04. Certifications & Education (Databricks Only) -->
-        <section class="editorial-section" aria-labelledby="edu-cert-heading">
+        <section class="editorial-section" id="credentials" aria-labelledby="edu-cert-heading">
             <div class="container">
                 <header class="section-header">
-                    <span class="section-kicker">04 / Credentials</span>
                     <div class="section-heading-group">
                         <h2 class="section-title" id="edu-cert-heading">Certification &amp; Education</h2>
                     </div>
@@ -398,7 +223,6 @@
             <div class="container">
                 <div class="contact-panel">
                     <div class="contact-copy">
-                        <span class="subblock-label">05 / Contact</span>
                         <h2 class="section-title" id="contact-heading" style="margin-bottom: 16px;">Get in touch</h2>
                         <button type="button" class="btn btn-secondary" data-open-cv-modal>Download ATS CVs</button>
                     </div>
@@ -421,18 +245,6 @@
             </div>
         </section>
     </main>
-
-    <!-- Editorial Footer -->
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>&copy; 2026 Dodhy Kurnia Rahmantyo</span>
-            <div class="footer-links">
-                <a href="projects.html">Projects</a>
-                <a href="articles.html">Articles</a>
-                <a href="mailto:dodhyk29@gmail.com">Email</a>
-            </div>
-        </div>
-    </footer>
 
     <!-- CV Download Modal -->
     <div class="modal-backdrop" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
