@@ -18,9 +18,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poiret+One&display=swap" rel="stylesheet">
 
     <!-- Design System CSS -->
-    <link rel="stylesheet" href="assets/css/style.css?v=6.3">
-    <script src="assets/js/theme.js?v=6.3"></script>
-    <script src="assets/js/projects-inspector.js?v=6.3"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=7.4">
+    <script src="assets/js/theme.js?v=7.4"></script>
+    <script src="assets/js/projects-inspector.js?v=7.4"></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -56,16 +56,23 @@
             </div>
         </section>
 
-        <!-- 01. My All Projects and Research (BioShock Master-Detail Inspector) -->
-        <section class="editorial-section" id="all-projects" aria-labelledby="all-projects-heading">
+        <!-- My All Projects and Research (BioShock Infinite Voxophones Inspector) -->
+        <section class="editorial-section" id="all-projects" aria-label="Projects and Research">
             <div class="container">
-                <header class="section-header">
-                    <div class="section-heading-group">
-                        <h2 class="section-title" id="all-projects-heading">My All Projects and Research</h2>
-                    </div>
-                </header>
-
+                <h2 class="sr-only" id="all-projects-heading">My All Projects and Research</h2>
                 <div class="vending-machine">
+                    <div class="vox-top-bar">
+                        <span class="vox-ribbon">Projects &amp; Research</span>
+                        <div class="vox-tabs-rail">
+                            <button type="button" class="vox-arrow-btn" id="vox-prev-tab" aria-label="Previous category">
+                                <svg viewBox="0 0 22 14" aria-hidden="true"><path d="M21 7H7M10 1L1 7L10 13L7 7Z"/></svg>
+                            </button>
+                            <div class="vox-tabs" id="vox-filter-tabs" role="tablist" aria-label="Filter projects by origin"></div>
+                            <button type="button" class="vox-arrow-btn" id="vox-next-tab" aria-label="Next category">
+                                <svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7H15M12 1L21 7L12 13L15 7Z"/></svg>
+                            </button>
+                        </div>
+                    </div>
                     <div class="vending-list-panel">
                         <ul class="vending-list" id="vending-project-list" role="tablist" aria-label="Projects and Research List"></ul>
                     </div>
@@ -74,14 +81,12 @@
             </div>
         </section>
 
-        <!-- 02. Speaking & Conference Talks -->
+        <!-- Speaking & Conference Talks -->
         <section class="editorial-section" id="speaking" aria-labelledby="speaking-heading">
             <div class="container">
-                <header class="section-header">
-                    <div class="section-heading-group">
-                        <h2 class="section-title" id="speaking-heading">PyCon Speaker</h2>
-                    </div>
-                </header>
+                <div class="vox-section-rail">
+                    <h2 class="vox-ribbon" id="speaking-heading">PyCon Speaker</h2>
+                </div>
 
                 <div class="speaking-grid">
                     <article class="talk-card">
@@ -137,16 +142,12 @@
             </div>
         </section>
 
-        <!-- 03. Professional Experience -->
+        <!-- Professional Experience -->
         <section class="editorial-section" id="about" aria-labelledby="experience-heading">
             <div class="container">
-                <header class="section-header">
-                    <div class="section-heading-group">
-                        <h2 class="section-title" id="experience-heading">Work History</h2>
-                    </div>
-                </header>
-
-                <div class="timeline">
+                <div class="work-history-box">
+                    <h2 class="vox-ribbon" id="experience-heading">Work History</h2>
+                    <div class="timeline">
                     <article class="timeline-item">
                         <div class="timeline-header">
                             <h3 class="timeline-role">Full-Stack Developer (Data Engineering &amp; Backend Systems)</h3>
@@ -181,18 +182,17 @@
                             <li>Customized Apache Superset and designed PostgreSQL schemas for BI and analytics workflows.</li>
                         </ul>
                     </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 04. Certifications & Education (Databricks Only) -->
+        <!-- Certifications & Education (Databricks Only) -->
         <section class="editorial-section" id="credentials" aria-labelledby="edu-cert-heading">
             <div class="container">
-                <header class="section-header">
-                    <div class="section-heading-group">
-                        <h2 class="section-title" id="edu-cert-heading">Certification &amp; Education</h2>
-                    </div>
-                </header>
+                <div class="vox-section-rail">
+                    <h2 class="vox-ribbon" id="edu-cert-heading">Certification &amp; Education</h2>
+                </div>
 
                 <div class="edu-cert-grid">
                     <div class="edu-box">

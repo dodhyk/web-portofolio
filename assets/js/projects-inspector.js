@@ -5,6 +5,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const listContainer = document.getElementById('vending-project-list');
     const detailPanel = document.getElementById('vending-detail-panel');
+    const tabsContainer = document.getElementById('vox-filter-tabs');
+    const prevTabBtn = document.getElementById('vox-prev-tab');
+    const nextTabBtn = document.getElementById('vox-next-tab');
     if (!listContainer || !detailPanel) return;
 
     const PROJECTS = [
@@ -256,8 +259,52 @@ document.addEventListener('DOMContentLoaded', () => {
         return { headerHtml, bulletsHtml, stackHtml, linksHtml };
     }
 
+    const FILTER_TABS = [
+        { key: 'all', label: 'All', icon: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>' },
+        { key: 'office', label: 'Office Project', icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>' },
+        { key: 'self', label: 'Self-work Project', icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+        { key: 'research', label: 'Research', icon: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' }
+    ];
+
+    let activeFilter = 'all';
+
+    function getFilteredProjects() {
+        if (activeFilter === 'all') return PROJECTS;
+        return PROJECTS.filter((p) => p.origin === activeFilter);
+    }
+
+    function renderFilterTabs() {
+        if (!tabsContainer) return;
+        tabsContainer.innerHTML = FILTER_TABS.map((tab) => {
+            const isActive = tab.key === activeFilter;
+            return `
+                <button
+                    type="button"
+                    class="vox-tab-btn${isActive ? ' is-active' : ''}"
+                    data-vox-filter="${tab.key}"
+                    role="tab"
+                    aria-selected="${isActive ? 'true' : 'false'}"
+                >
+                    <span class="vox-tab-medal"><svg viewBox="0 0 24 24" aria-hidden="true">${tab.icon}</svg></span>
+                    <span>${tab.label}</span>
+                </button>
+            `;
+        }).join('');
+
+        tabsContainer.querySelectorAll('.vox-tab-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.getAttribute('data-vox-filter');
+                activeIndex = 0;
+                renderFilterTabs();
+                buildListDom();
+                renderDetail();
+            });
+        });
+    }
+
     function buildListDom() {
-        listContainer.innerHTML = PROJECTS.map((p, idx) => {
+        const items = getFilteredProjects();
+        listContainer.innerHTML = items.map((p, idx) => {
             const isActive = idx === activeIndex;
             const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, false);
 
@@ -333,8 +380,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderDetail() {
-        if (activeIndex < 0) return;
-        const p = PROJECTS[activeIndex];
+        const items = getFilteredProjects();
+        if (activeIndex < 0 || !items[activeIndex]) return;
+        const p = items[activeIndex];
         const { headerHtml, bulletsHtml, stackHtml, linksHtml } = buildDetailInnerHtml(p, true);
 
         detailPanel.innerHTML = `
@@ -361,6 +409,31 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
+    if (prevTabBtn) {
+        prevTabBtn.addEventListener('click', () => {
+            const curIdx = FILTER_TABS.findIndex((t) => t.key === activeFilter);
+            const nextIdx = (curIdx - 1 + FILTER_TABS.length) % FILTER_TABS.length;
+            activeFilter = FILTER_TABS[nextIdx].key;
+            activeIndex = 0;
+            renderFilterTabs();
+            buildListDom();
+            renderDetail();
+        });
+    }
+
+    if (nextTabBtn) {
+        nextTabBtn.addEventListener('click', () => {
+            const curIdx = FILTER_TABS.findIndex((t) => t.key === activeFilter);
+            const nextIdx = (curIdx + 1) % FILTER_TABS.length;
+            activeFilter = FILTER_TABS[nextIdx].key;
+            activeIndex = 0;
+            renderFilterTabs();
+            buildListDom();
+            renderDetail();
+        });
+    }
+
+    renderFilterTabs();
     buildListDom();
     renderDetail();
 });
