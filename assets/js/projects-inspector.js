@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const PROJECTS = [
         {
             num: '01',
-            title: 'Medco Data Management',
-            shortTitle: 'Medco Data Management',
+            title: 'Enterprise Data Management & Governance',
+            shortTitle: 'Enterprise Data Management',
             origin: 'office',
             originLabel: 'Office Project',
             status: 'Completed',
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Designed and built enterprise ETL jobs using IBM DataStage on IBM Cloud Pak for Data.',
                 'Mapped end-to-end data lineage across enterprise source and target tables to support data governance.',
                 'Connected multiple enterprise databases for centralized querying and reporting.',
-                'Translated and migrated legacy client stored procedures into maintainable DataStage ETL workflows.'
+                'Translated and migrated legacy stored procedures into maintainable DataStage ETL workflows.'
             ],
             stack: ['IBM Cloud Pak for Data', 'IBM DataStage', 'Data Lineage', 'Stored Procedure Migration', 'Enterprise ETL'],
             links: []
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             details: [
                 'Engineered Talend Data Studio batch ETL pipelines processing 10,000–50,000 records per batch from CSV/Excel, MySQL, and PostgreSQL sources into PostgreSQL.',
                 'Automated ingestion and transformation schedules on Linux servers, cutting manual data preparation time by ~60%.',
-                'Implemented data quality rules including deduplication, null handling, type casting, and client-specific business formulas.',
+                'Implemented data quality rules including deduplication, null handling, type casting, and custom business formulas.',
                 'Optimized analytical SQL queries (window functions, CTEs, indexing) and built executive Power BI dashboards.'
             ],
             stack: ['Talend Data Studio', 'PostgreSQL', 'Power BI', 'Java', 'Linux'],
